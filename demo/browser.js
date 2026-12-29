@@ -90,7 +90,8 @@
     }
   },true);
   try {
-    worker=new Worker(new URL("worker.js",document.currentScript.src));
+    const script = new URL(document.currentScript.src);
+    worker = new Worker(new URL("worker.js" + script.search, script));
     worker.onerror=fatal;
     worker.onmessage = ({data}) => {
       if (data.phase) {

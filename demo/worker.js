@@ -9,11 +9,11 @@ let queue = Promise.resolve();
 
 async function start(config) {
   const sources = Promise.all(config.files.map(async name => {
-    const response = await fetch(new URL("../" + name, self.location), { credentials:"omit" });
+    const response = await fetch(new URL("../" + name + self.location.search, self.location), { credentials:"omit" });
     if (!response.ok) throw new Error("Missing file: " + name);
     return [name, new Uint8Array(await response.arrayBuffer())];
   }));
-  if (config.audio) importScripts("./adapter-worker.js");
+  if (config.audio) importScripts("./adapter-worker.js" + self.location.search);
   importScripts(cdn + "pyodide.js");
   step("engine");
   python = await loadPyodide({ indexURL: cdn, packages:["sqlite3"] });
