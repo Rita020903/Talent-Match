@@ -27,6 +27,7 @@ def build(out):
     script = (f'<link rel="stylesheet" href="./demo/browser.css">\n{hooks}'
               f'<script id="demo-setup" defer src="./demo/browser.js" data-pkg="{PKG}" '
               f'data-files="{manifest}" data-audio="{audio}"></script>\n')
+    script += '<script defer src="./demo/tour.js"></script>\n'
     page = (static / "index.html").read_text(encoding="utf-8")
     page = re.sub(r'(src|href)="/(?!/)', rf'\1="./{PKG}/static/', page)
     marker = f'<script defer src="./{PKG}/static/language.js"></script>'

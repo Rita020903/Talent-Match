@@ -1,14 +1,18 @@
 # Talent Match · 招聘辅助 Agent
 
-**[在线体验](https://rita020903.github.io/Talent-Match/?lang=zh)** · [English](README.md) · [下载源码](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
+**[在线体验](https://rita020903.github.io/Talent-Match/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/AI-QA-Lab/portfolio/?lang=zh) · [下载源码](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
-选择 **J01**，对比 **C01、C02、C03**，逐条核对推荐理由是否有原文支持。
+**简历上写了“负责周报”，招聘人员能在推荐理由里写“独立维护 SQL 周报”吗？** 选择**运营分析实习生（J01）**，对比 **C01、C02、C03**，逐条核对推荐理由的原文依据。
 
 > 在线版通过 Pyodide 在浏览器里运行 Python 和 SQLite。刷新页面会重置示例工作区。在线体验请仅使用虚构履历。要保存复核记录或连接可选模型，请运行本机版。
 
-**“负责周报”能否作为“独立维护 SQL 周报”的推荐理由？**
+## 我负责的工作与产品取舍
 
-招聘人员可以先选岗位，再看每条要求对应的履历原文。用人经理版列出有据可查的工作经历，面试提纲把不确定的地方变成具体问题。所有示例均为虚构，公开版本独立实现。
+我曾帮助招聘团队把候选人简历与在招岗位做匹配。独立重建时，我把重点放在招聘人员向用人经理推荐候选人这一步。哪些经历可以直接写进推荐理由？哪些细节还要问本人？
+
+我先用[一份虚构岗位说明和一份模拟履历](examples/role-match/README.zh-CN.md)做了核对表。同一段经历里，排查重复订单有具体实例，做周报用的工具却只字未提。给出一个总分，招聘人员依然要回头找出这两处差别。
+
+因此我把核对表扩展为逐项复核的工作台。每条岗位要求都能查看原文、证据状态和待追问项。用人经理版列出有据可查的经历，面试提纲保留尚未确认的问题。招聘人员可以修正单项判断并重新生成文稿，[复核历史](tests/test_api.py)会保留每次调整的理由。
 
 [匹配逻辑与样本](docs/matching.md) · [接口与模型配置](docs/api.md) · [MIT License](LICENSE)
 

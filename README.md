@@ -1,12 +1,30 @@
 # Talent Match
 
-**[Try the live demo](https://rita020903.github.io/Talent-Match/)** · [中文](README.zh-CN.md) · [Download source](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
+**[Live demo](https://rita020903.github.io/Talent-Match/?lang=en)** · [60-second tour](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/AI-QA-Lab/portfolio/) · [Download source](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
-Does “handled weekly reports” establish independent ownership of a SQL report? Select **J01**, compare **C01** with **C02** and **C03**, then check the evidence behind each line of the generated brief.
+**Can a recruiter write “independently maintained a weekly SQL report” when the résumé only says “handled the weekly report”?** Compare three fictional résumés for the same job and follow each claim back to the candidate’s words.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Only use fictional résumés in the demo. Run locally for persistent reviews and the optional model integration.
 
-Compare job requirements with evidence in fictional résumés. The interface starts in English. Select **EN / 中文** to switch the sample workspace, briefs and CSV exports. The browser remembers your choice. Imported text, reviewer notes and saved quotes keep their original wording.
+## My role and the product decision
+
+I helped a recruiting team match résumés to open roles. For this independent rebuild, I focused on the handoff to a hiring manager. A recruiter needs to know which claims they can repeat and which details still need a conversation.
+
+I started with [one fictional job and one résumé](examples/role-match/). The same paragraph offered a concrete example of investigating duplicate orders but left the reporting tool unspecified. A single match score would hide that distinction. I built a workbench where each job requirement has its own quote, evidence status and follow-up question. Recruiters can correct a finding and regenerate the brief. The [review history](tests/test_api.py) keeps the reason for each change.
+
+## Test the distinction
+
+Select **Operations Analyst Intern (J01)** and compare the wording for **Own weekly SQL reporting**.
+
+| Sample | Words in the résumé | What a recruiter can use |
+| --- | --- | --- |
+| C01 | “handled the weekly report” | Ask which tool they used and which steps they owned. The duplicate-order example stands on its own. |
+| C02 | “Maintained a weekly SQL report independently” | Cite the example and ask how they handled refunds. |
+| C03 | “Helped a colleague maintain a weekly SQL report” | Preserve “helped” in the brief. Ask which queries they personally maintained. |
+
+In **Resume pool**, choose this requirement and filter by **Verify**. The initial results should be **C01, C03 and C12**. Clear the filter to bring C02 back. The [matching tests](tests/test_engine.py) check all 75 job and résumé pairs for exact quotes and include examples of assistance, negation and planned learning.
+
+The interface starts in English. Select **EN / 中文** to switch the sample workspace, briefs and CSV exports. The browser remembers your choice. Imported text, reviewer notes and saved quotes keep their original wording.
 
 ## Run locally
 
@@ -18,10 +36,9 @@ python3 run.py
 
 On Windows use `py -3 run.py`. Open [the local workbench](http://127.0.0.1:8781/) and press Ctrl+C in the terminal to stop. No third-party packages or model keys are required. To select a free port add `--port 0`. To start with an empty database in a new folder add `--data ./blank --empty`.
 
-1. Select J01. Compare C01, C02 and C03. The first mentions reporting, the second states independent maintenance of a weekly SQL report and the third describes assisting a colleague.
-2. Open **Resume pool** to filter evidence by requirement or review status. **Evidence review** opens the original text and evidence for a single role. **Compare jobs** applies another checklist to the same document.
-3. Select **Generate brief** for a cited manager brief. Switch to **Interview guide** for interview questions. Click an evidence reference to see its original wording.
-4. Use **Review evidence** to revise individual evidence labels with supporting text and a note. Regenerate the brief or inspect the revision log in **Review history**.
+1. Open **Resume pool** to filter evidence by requirement or review status. **Evidence review** opens the original text and evidence for a single role. **Compare jobs** applies another checklist to the same document.
+2. Select **Generate brief** for a cited manager brief. Switch to **Interview guide** for interview questions. Click an evidence reference to see its original wording.
+3. Use **Review evidence** to revise individual evidence labels with supporting text and a note. For J01 and C01, change E2 to **Verify** and explain that the text describes detecting duplicates but leaves the fix unconfirmed. Regenerate the brief and inspect **Review history**.
 
 Create a job using **New job**. Review the suggested requirements and assign core or optional status. Import de-identified text via **Import resume**, a UTF-8 TXT file or a two-column CSV with header `title,text`. The sample workspace contains five jobs, fifteen fictional profiles and twenty evidence rules. There are no automatic hiring decisions, candidate scores or ranking. Review the original wording and confirm facts with the individual.
 
