@@ -2,7 +2,11 @@
 
 **[Live demo](https://rita020903.github.io/Talent-Match/?lang=en)** · [60-second tour](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
-**Can a recruiter write “independently maintained a weekly SQL report” when the résumé only says “handled the weekly report”?** Compare three fictional résumés for the same job and follow each claim back to the candidate’s words.
+Review résumés against each job requirement. Recruiters can check the original wording, flag missing evidence and draft a hiring brief with interview questions.
+
+[![Talent Match compares C01’s résumé with three requirements. Order investigation has direct evidence, SQL ownership needs verification and English reporting is unmentioned.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Talent-Match/?lang=en)
+
+**Does “handled the weekly report” mean the candidate maintained it independently in SQL?** Compare fictional résumés **C01** and **C02**. Click each quote to see what the candidate actually wrote.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Only use fictional résumés in the demo. Run locally for persistent reviews and the optional model integration.
 

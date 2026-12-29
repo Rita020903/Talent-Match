@@ -2,7 +2,11 @@
 
 **[在线体验](https://rita020903.github.io/Talent-Match/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
-**简历上写了“负责周报”，招聘人员能在推荐理由里写“独立维护 SQL 周报”吗？** 选择**运营分析实习生（J01）**，对比 **C01、C02、C03**，逐条核对推荐理由的原文依据。
+招聘人员可以逐项对照岗位要求和简历原文，区分有直接证据、需要核实和未提及的经历，再生成推荐理由与面试追问。
+
+[![Talent Match 将 C01 的简历与三项岗位要求对照。排查订单异常有直接证据，独立维护 SQL 周报待核实，英文汇报未提及。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Talent-Match/?lang=zh)
+
+**简历写了“负责周报”，能在推荐理由里写“独立维护 SQL 周报”吗？** 对比模拟简历 **C01** 和 **C02**，点击岗位证据里的引文，看看两人分别写了什么。
 
 > 在线版通过 Pyodide 在浏览器里运行 Python 和 SQLite。刷新页面会重置示例工作区。在线体验请仅使用虚构履历。要保存复核记录或连接可选模型，请运行本机版。
 
