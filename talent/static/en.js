@@ -2,6 +2,8 @@
 
 window.PortfolioEnglish = {
   labels: {
+    "试用分工示例": "Try a shared task",
+    "请先清空标题和正文，避免覆盖已填写的内容。": "Clear the title and text first to avoid replacing your entries.",
     "Talent Match · 招聘工作台": "Talent Match · Recruiting workspace",
     "招聘工作台": "Recruiting workspace",
     "工作区": "Workspace",

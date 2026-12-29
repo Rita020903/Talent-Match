@@ -105,6 +105,39 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(self.states("独立维护 NoSQL 周报。")[0], "partial")
         self.assertEqual(engine.extract("NoSQL，Pythonista，Pythons。"), [])
 
+    def test_ownership_must_belong_to_the_candidate(self):
+        for phrase in (
+            "同事独立维护 SQL 周报，我只做图表美化。",
+            "SQL 周报由部门负责人独立维护。",
+            "他们负责独立维护 SQL 周报。",
+            "我没有独立维护 SQL 周报。",
+            "我并不独立维护 SQL 周报。",
+            "Our team independently maintained weekly SQL reports.",
+            "My colleague independently maintained a weekly SQL report, I formatted charts.",
+            "The weekly SQL report was independently maintained by a teammate.",
+        ):
+            with self.subTest(phrase=phrase):
+                row = self.items(phrase)[0]
+                self.assertEqual(row["state"], "partial")
+                self.assertIn(row["quote"], phrase)
+        for phrase in ("我独立维护 SQL 周报。", "我独立维护 SQL 周报，向团队发送结果。",
+                       "I maintained a weekly SQL report independently for my team."):
+            self.assertEqual(self.states(phrase)[0], "direct", phrase)
+        self.assertEqual(self.states("同事排查重复订单，我整理图表。")[1], "partial")
+        self.assertEqual(self.states("My manager presented the results in English.")[2], "partial")
+
+    def test_independent_work_and_tool_must_describe_one_task(self):
+        for separator in ("，", "。", "并", "、", "同时", "以及"):
+            self.assertEqual(self.states("独立维护 Excel 周报" + separator + "使用 SQL 查询订单。")[0], "partial")
+        for phrase in (
+            "使用 SQL 查询订单，独立维护 Excel 周报。",
+            "独立维护 SQL 查询，协助团队整理周报。",
+            "Independently maintained a weekly report in Excel and queried orders with SQL.",
+            "I queried orders in SQL, independently maintained the weekly report.",
+        ):
+            self.assertEqual(self.states(phrase)[0], "partial", phrase)
+        self.assertEqual(self.states("独立维护 SQL 周报并核查异常订单。")[0], "direct")
+
     def test_no_personal_attributes_used(self):
         baseline = engine.match(self.job, self.cv)
         masked = "姓名：示例甲，年龄：未填，照片：略，联系方式：略。"

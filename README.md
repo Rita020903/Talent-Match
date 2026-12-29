@@ -10,6 +10,12 @@ Choose a job requirement and compare the exact wording in up to three résumés.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Only use fictional résumés in the demo. Run locally for persistent reviews and the optional model integration.
 
+## Can a real quote support the wrong claim?
+
+Choose **J01 → Import resume → Try a shared task → Save resume and match**. The fictional text credits a colleague with maintaining the SQL report. Earlier matching combined all the keywords and credited the applicant. Now E1 stays at **Verify**. Generate a brief and check that the work only appears as a follow-up. After editing an evidence label in **Review evidence**, regenerate the brief and open the revision to compare both labels and reasons.
+
+[Eight focused checks](tests/test_boundaries.py) cover actor, task, punctuation and handover cases. Run `python3 -m unittest tests.test_boundaries -v`. These fixtures measure specific errors in the rule set. Review complex wording manually.
+
 ## My role and the product decision
 
 I helped a recruiting team match résumés to open roles. For this independent rebuild, I focused on the handoff to a hiring manager. A recruiter needs to know which claims they can repeat and which details still need a conversation.

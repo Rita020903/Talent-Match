@@ -57,7 +57,27 @@
   const locate = document.createElement("button");
   locate.type = "button";
   steps.firstElementChild.append(locate);
-  tour.append(summary, steps);
+  locate.className = "tour-locate";
+  const controls = document.createElement("div");
+  controls.className = "tour-nav";
+  const more = document.createElement("button");
+  const next = document.createElement("button");
+  more.type = next.type = "button";
+  next.className = "tour-advance";
+  controls.append(next, more);
+  tour.append(summary, steps, controls);
+  let current = 0;
+  let expanded = false;
+  function goToStep(index) {
+    current = index;
+    expanded = false;
+    translate();
+  }
+  next.addEventListener("click", () => goToStep((current + 1) % steps.children.length));
+  more.addEventListener("click", () => {
+    expanded = !expanded;
+    translate();
+  });
   document.querySelector("main").prepend(tour);
 
   function translate() {
@@ -66,12 +86,26 @@
     label.textContent = english ? "60-second tour" : "60 秒上手";
     title.textContent = content.title;
     Array.from(steps.children).forEach((item, i) => {
+      item.classList.toggle("tour-current", current === i);
+      item.dataset.guideNumber = String(i + 1).padStart(2, "0");
       const [heading, instruction] = content.steps[i];
       item.children[0].textContent = heading;
       item.children[1].textContent = instruction;
     });
     locate.textContent = content.locate + " ↓";
+    tour.classList.toggle("tour-all", expanded);
+    more.setAttribute("aria-expanded", String(expanded));
+    more.textContent = english ? (expanded ? "One step" : "All steps") : (expanded ? "单步查看" : "查看全部");
+    const last = current === steps.children.length - 1;
+    next.textContent = (current + 1) + " / " + steps.children.length + "  " +
+      (english ? (last ? "First step" : "Next step") : (last ? "回到第一步" : "下一步")) + " →";
   }
+  document.addEventListener("click", event => {
+    if (!tour.open || expanded) return;
+    const action = event.target.closest("button[data-act]")?.dataset.act;
+    if (action === "requirement" && current === 0) goToStep(1);
+    if (action === "cite" && current < 2) goToStep(2);
+  });
   window.addEventListener("langchange", translate);
   translate();
 

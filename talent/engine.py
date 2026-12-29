@@ -346,7 +346,7 @@ _DIRECTIVE = re.compile(
 _NEGATED = re.compile(
     r"没有|未曾|不曾|从未|不懂|不会|没用|未负责|未参与|未独立|未做|未使用|"
     r"未维护|未接触|未实际|未经手|不涉及|不负责|未承担|没做过|不熟悉|没接触|欠缺|"
-    r"非本人|非独立|无法|无相关|不是我|从没|未能|未主导|未接手|不要求|无需|不需要|不必|不具备|不包含|无经验|"
+    r"非本人|非独立|并不|不独立|没独立|未曾独自|无法|无相关|不是我|从没|未能|未主导|未接手|不要求|无需|不需要|不必|不具备|不包含|无经验|"
     r"无.{0,20}(?:经验|经历|基础)|由.{0,14}(同事|团队|他人|上级|主管|经理|负责人).{0,4}(完成|处理|负责|维护)|"
     r"\b(?:did not|didn't|never|no|not|without|haven't|hasn't|do not)\b"
 )
@@ -358,10 +358,39 @@ _SUPPORT = re.compile(
     r"协助|辅助|旁听|参与|配合|跟随|观摩|只整理|仅整理|仅了解|仅接触|仅提供|了解过|熟悉|了解|"
     r"\b(?:assisted|helped|observed|supported|participated|shadowed|familiar with)\b"
 )
+# A sentence can name an actor other than its author. Check direct subjects
+# and passive agents, while preserving recipients such as "sent to the team".
+_OTHER_OWNER = re.compile(
+    r"(?:由|交给|交由)(?:其他|别的|我们|我的|部门|项目)?(?:同事|同学|组员|团队|他人|别人|上级|主管|经理|负责人)|"
+    r"(?<![向给对与和])(?:同事|同学|组员|团队|他人|别人|他们|她们|他|她|上级|主管|经理|负责人) *"
+    r"(?:(?:在[^,]{1,10}|一直|自行|主要|各自|已经|目前|曾经|会|来|仍|也|曾|将|单独|本人) *){0,2}"
+    r"(?:负责|独立|独自|全权|主导|承担|维护|更新|处理|排查|核对|分析|汇报|执行|协调|搭建|编写|设计|制作)|"
+    r"\bby (?:my |our |a |the |another )?(?:colleague|manager|supervisor|team|teammate|coworker)s?\b|"
+    r"\b(?:colleague|teammate|coworker|manager|supervisor|team|they|we|he|she)s? "
+    r"(?:(?:independently|solely|personally|also|had|has|was|were|is|are|always|currently|previously) ){0,3}"
+    r"(?:maintain|own|updat|investigat|present|report|analy[sz]|writ|wrote|manag|ran|built|check|handl|led|design|deliver)\w*"
+)
+_TASK_BREAK = re.compile(
+    r"[,、]|并且|并|同时|以及|另外|另用|随后|然后|但|而|和|及|\b(?:and|then|while|but|also|separately)\b"
+)
+
+
+def _weekly_task(text):
+    """Only upgrade an otherwise complete sentence if a single task supports it."""
+    # Coordinated verbs with a shared object describe one task.
+    text = re.sub(r"\bowned and (maintained|updated)\b", r"owned \1", text)
+    return any(
+        _has_topic("sql_weekly", part)
+        and all(pattern.search(part) for _, pattern in _COMPONENTS["sql_weekly"])
+        for part in _TASK_BREAK.split(text)
+    )
+
+
 _WEAK = (
     (_NEGATED, "原文有否定或由他人负责的表述，需核实本人实际承担的工作。"),
     (_LEARNING, "原文提到学习、练习或计划，仍需具体的工作实例。"),
     (_SUPPORT, "原文提到了解、参与或协助，个人负责的范围需要核实。"),
+    (_OTHER_OWNER, "原文把任务归给其他人或整个团队，请核实本人实际负责的步骤。"),
 )
 _WEEKLY = re.compile(
     r"(?:每周|按周|周度).{0,16}(?:报表|报告|报送|报盘)|\bweekly\b.{0,25}\breports?\b"
@@ -432,6 +461,8 @@ def _evaluate(key, text):
             return "partial", "提到了语言，仍需核实是否实际用英语汇报过工作结论。", 1
         return "partial", "原文涉及相关内容，仍需确认" + "、".join(labels) + "。", 1
     if key == "sql_weekly":
+        if not _weekly_task(text):
+            return "partial", "SQL、周报和独立维护出现在不同任务中，请确认周报本身如何取数。", 1
         explanation = "同一段原文明确提到 SQL、周报、独立责任和维护动作。"
     elif key == "order_check":
         explanation = "同一段原文同时出现订单、异常情形和排查动作。"
@@ -453,7 +484,7 @@ def follow_up(item, en=False):
                 if en else f"是否有与「{skill}」相关的工作或练习？如有，请说明你负责的部分和结果。")
     if item["state"] == "partial":
         weak = next((pattern for pattern, _ in _WEAK if pattern.search(text)), None)
-        if weak is _SUPPORT:
+        if weak is _SUPPORT or weak is _OTHER_OWNER:
             if item["key"] == "sql_weekly":
                 return ("Which parts of the weekly report did you handle? Who wrote and updated the SQL?"
                         if en else "你和同事怎样分工？周报中的 SQL 由谁编写、谁负责更新？")

@@ -51,6 +51,23 @@ class DraftTests(TestCase):
         self.assertIn("是否有", question)
         self.assertIn(question, self.store.generate(dict(self.q, rev=1, mode="interview"))["text"])
 
+    def test_no_unsupported_ownership_in_either_draft(self):
+        for lang, source in (
+            ("zh", "同事独立维护 SQL 周报，我只做图表美化。"),
+            ("en", "My colleague independently maintained a weekly SQL report, I formatted charts."),
+        ):
+            [candidate] = self.store.add({"title": "Example", "text": source}, "resumes")["added"]
+            for mode in ("brief", "interview"):
+                draft = self.store.generate(dict(self.q, candidate=candidate, lang=lang, mode=mode))
+                item = next(x for x in draft["sections"] if x["id"] == "E1")
+                self.assertEqual(item["state"], "partial")
+                self.assertNotIn("可重点介绍", draft["summary"])
+                self.assertNotIn("provides evidence of", draft["summary"])
+                self.assertIn("同事" if lang == "zh" else "colleague", item["text"])
+                self.assertIn("你" if lang == "zh" else "you", item["question"])
+                if lang == "en":
+                    self.assertNotRegex(draft["text"], r"[\u3400-\u9fff]")
+
     def test_local_http_plan(self):
         with ThreadingHTTPServer(("127.0.0.1", 0), SyntheticEndpoint) as server:
             server.plan = {

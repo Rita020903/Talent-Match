@@ -148,6 +148,7 @@ function importForm(copy) {
     copy ? "另存为新简历" : "导入简历",
     "简历库　 /　 匿名工作经历",
     `<p class="hint">请用虚构或经授权、已脱敏的工作经历。勿填姓名、联系方式或敏感个人信息。相同正文只保存一次。</p>
+ ${!copy && job?.id === "J01" ? btn("ownershipCase", "试用分工示例", "", "link") : ""}
  <form id="resumeForm" class="form"><label>履历标题<input name="title" value="${copy ? h(resume.title) : ""}" required maxlength="64" placeholder="例如 零售运营 · 活动策划"></label>
  <label>履历正文<textarea name="text" required maxlength="12000" rows="8" placeholder="粘贴项目、任务和成果。">${copy ? h(resume.text) : ""}</textarea></label>
  <label class="file">或读取 TXT 文件<input type="file" id="txt" accept="text/plain,.txt"></label>
@@ -207,6 +208,8 @@ async function draft(mode, useModel = false) {
       .map(([k, v]) => btn("draft", h(v), k, k === mode ? "selected" : ""))
       .join("")}</div>${btn("copy", "复制全文")}</div>
  <div class="hint"><small>${h(value.source)} · ${D.statuses[pair.status]}</small><p>${verbatim(value.summary)}</p></div>
+ ${pair.items.filter(x => x.revised).map(x => `<details class="line"><summary>${x.id} · 人工修订 · ${h(D.states[x.auto])} → ${h(D.states[x.state])}</summary>
+ <p>初始判断 · ${verbatim(x.auto_reason)}</p><p>修订依据 · ${verbatim(x.explanation)}</p></details>`).join("")}
  ${value.sections
    .map(
      (
@@ -230,6 +233,15 @@ function saveDraft() {
 }
 async function click(b) {
   const { act, id } = b.dataset;
+  if (act === "ownershipCase") {
+    const { title, text } = $("#resumeForm").elements;
+    if (title.value || text.value) return say("请先清空标题和正文，避免覆盖已填写的内容。");
+    title.value = Lang.en ? "Example · Reporting roles" : "分工示例 · 周报维护";
+    text.value = Lang.en
+      ? "My colleague independently maintained a weekly SQL report, I formatted charts."
+      : "同事独立维护 SQL 周报，我只做图表美化。";
+    return text.focus();
+  }
   const column = b.closest("[data-resume]");
   if (column) {
     active = column.dataset.resume;

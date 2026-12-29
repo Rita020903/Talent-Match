@@ -161,6 +161,8 @@ _COMPONENTS = {
     "寻访动作": "sourcing work", "排期动作": "scheduling tasks",
 }
 _REASONS = {
+    "原文把任务归给其他人或整个团队，请核实本人实际负责的步骤。": "The passage credits someone else or a team. Check which steps the candidate performed.",
+    "SQL、周报和独立维护出现在不同任务中，请确认周报本身如何取数。": "SQL and weekly reporting may refer to different tasks. Check how the report itself got its data.",
     "原文有否定或由他人负责的表述，需核实本人实际承担的工作。": "The passage denies responsibility or credits someone else. Verify the candidate’s role.",
     "原文提到学习、练习或计划，仍需具体的工作实例。": "The passage describes learning, practice or plans. Ask for a work example.",
     "原文提到了解、参与或协助，个人负责的范围需要核实。": "The candidate mentions familiarity or a supporting role. Verify their responsibilities.",
