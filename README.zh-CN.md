@@ -1,6 +1,6 @@
 # Talent Match · 招聘辅助 Agent
 
-**[在线体验](https://rita020903.github.io/Talent-Match/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/AI-QA-Lab/portfolio/?lang=zh) · [下载源码](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
+**[在线体验](https://rita020903.github.io/Talent-Match/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
 **简历上写了“负责周报”，招聘人员能在推荐理由里写“独立维护 SQL 周报”吗？** 选择**运营分析实习生（J01）**，对比 **C01、C02、C03**，逐条核对推荐理由的原文依据。
 

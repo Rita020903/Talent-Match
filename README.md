@@ -1,6 +1,6 @@
 # Talent Match
 
-**[Live demo](https://rita020903.github.io/Talent-Match/?lang=en)** · [60-second tour](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/AI-QA-Lab/portfolio/) · [Download source](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
+**[Live demo](https://rita020903.github.io/Talent-Match/?lang=en)** · [60-second tour](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
 **Can a recruiter write “independently maintained a weekly SQL report” when the résumé only says “handled the weekly report”?** Compare three fictional résumés for the same job and follow each claim back to the candidate’s words.
 
