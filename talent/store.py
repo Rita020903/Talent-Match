@@ -111,6 +111,8 @@ def pair(job, resume, history, en=False):
     items = agent.evidence(job, resume, current)
     if en:
         english.localize_items(items)
+    for item in items:
+        item["question"] = engine.follow_up(item, en)
     return {
         "candidate": resume["id"],
         "job": job["id"],

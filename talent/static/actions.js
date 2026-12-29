@@ -57,18 +57,22 @@ async function load(j = D?.job || "", c = active) {
 function go(next, clear = false) {
   if (panel.open) panel.close();
   if (clear || ["history", "jobs", "info"].includes(next)) f = defaults();
+  if (next === "match" && tab === "inbox") {
+    requirement = f.skill || requirement;
+    if (Object.values(f).some(Boolean)) columnIds = [];
+  }
+  single = false;
   tab = next;
-  scrollYList = 0;
   draw();
   window.scrollTo(0, 0);
 }
-async function switchTo(j, c = active) {
+async function switchTo(j, c = active, record = true) {
   if (panel.open) panel.close();
   f = defaults();
   tab = "match";
-  scrollYList = 0;
+  if (j !== D.job) requirement = "";
+  single = record;
   await load(j, c);
-  $(".pool [aria-current]")?.scrollIntoView({ block: "nearest" });
   window.scrollTo(0, 0);
 }
 const sourceText = (r, q = "") => `<div class="raw" translate="no">${mark(r.text, q)}${r.alternate ? "<hr>" + mark(r.alternate,q) : ""}</div>`;
@@ -226,27 +230,47 @@ function saveDraft() {
 }
 async function click(b) {
   const { act, id } = b.dataset;
+  const column = b.closest("[data-resume]");
+  if (column) {
+    active = column.dataset.resume;
+    pair = rows.find((p) => p.candidate === active);
+    resume = resumeOf(active);
+  }
+  if (act === "requirement") {
+    requirement = id;
+    draw();
+    $('.requirements [aria-pressed="true"]').focus({ preventScroll: true });
+  }
+  if (act === "pool") {
+    f.skill = requirement;
+    go("inbox");
+  }
+  if (act === "back") {
+    go("match");
+    $(`[data-resume="${active}"] [data-act="open"]`)?.focus({ preventScroll: true });
+  }
   if (act === "close") return b.closest("dialog").close();
   if (act === "go") go(id);
   if (act === "reset") {
     f = defaults();
-    scrollYList = 0;
+    columnIds = [];
     draw();
   }
   if (act === "core") {
     f.core = id;
     draw();
   }
-  if (act === "switch") await switchTo(id);
+  if (act === "switch") await switchTo(id, active, single);
   if (act === "open") {
     if (tab === "history") return switchTo(job.id, id);
     if (panel.open) panel.close();
-    scrollYList = $(".pool")?.scrollTop || 0;
+    if (tab === "inbox" && f.skill) requirement = f.skill;
     active = id;
+    single = true;
     tab = "match";
     draw();
-    if (!scrollYList) $(".pool [aria-current]")?.scrollIntoView({ block: "nearest" });
-    if (window.innerWidth <= 760) $(".detail")?.scrollIntoView({ block: "start" });
+    window.scrollTo(0, 0);
+    $('[data-act="back"]')?.focus({ preventScroll: true });
   }
   if (act === "compare") await compare();
   if (act === "cite") cite(id);
@@ -286,7 +310,6 @@ async function submit(form) {
   const data = Object.fromEntries(new FormData(form));
   if (form.id === "searchForm") {
     f.search = data.search;
-    scrollYList = 0;
     draw();
     return;
   }
@@ -337,14 +360,27 @@ document.addEventListener("change", async (e) => {
       if (text.length > 12000) throw new Error("正文最多 12,000 字。");
       el.form.elements.text.value = text;
     }
+    const slot = el.dataset.slot;
+    if (slot !== undefined) {
+      if (slot === "one") active = el.value;
+      else {
+        // Choosing a document already on screen swaps the two columns.
+        const other = columnIds.indexOf(el.value);
+        if (other >= 0) columnIds[other] = columnIds[slot];
+        columnIds[slot] = el.value;
+      }
+      draw();
+      $(`[data-slot="${slot}"]`).focus({ preventScroll: true });
+      return;
+    }
     const key = el.dataset.pick;
     if (key === "job") {
       f = defaults();
-      scrollYList = 0;
+      requirement = "";
       await load(el.value, active);
+      $('[data-pick="job"]')?.focus({ preventScroll: true });
     } else if (key) {
       f[key] = el.value;
-      scrollYList = 0;
       draw();
     }
   } catch (err) {

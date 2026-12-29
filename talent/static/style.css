@@ -6,7 +6,6 @@
   --dim: #626b7a;
   --blue: #3558c8;
   --soft: #edf1fb;
-  --rail: 196px;
   font:
     14px/1.6 -apple-system,
     BlinkMacSystemFont,
@@ -167,73 +166,6 @@ p {
   overflow-wrap: anywhere;
   line-height: 1.75;
 }
-aside {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: var(--rail);
-  border-right: 1px solid var(--line);
-  background: var(--side);
-  display: flex;
-  flex-direction: column;
-  padding: 26px 12px;
-  overflow: auto;
-}
-.brand {
-  padding: 0 8px 26px;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-.brand img {
-  width: 30px;
-}
-.brand small,
-nav button small {
-  font-size: 10px;
-  margin-top: 3px;
-}
-nav > small {
-  font-size: 11px;
-  margin: 16px 12px 8px;
-}
-nav button {
-  width: 100%;
-  text-align: left;
-  justify-content: flex-start;
-  gap: 12px;
-  padding: 9px 12px;
-  background: none;
-  border: none;
-  border-radius: 8px;
-  color: #525a69;
-  margin: 4px 0;
-}
-nav button:hover {
-  background: #e8eaee;
-}
-nav button[aria-current] {
-  background: #e5ebfa;
-  color: var(--blue);
-  font-weight: 500;
-}
-nav button[aria-current] small {
-  color: var(--blue);
-}
-.source {
-  margin: auto 7px 0;
-  padding: 16px 6px 0;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-}
-.source small {
-  margin-top: 4px;
-  font-size: 11px;
-}
-main {
-  max-width: 1640px;
-  margin-left: var(--rail);
-  padding: 28px 36px 48px;
-}
 header,
 .section,
 .between,
@@ -300,12 +232,6 @@ header small {
   background: #f8f1e7;
   color: #87602e;
 }
-.split {
-  display: grid;
-  grid-template-columns: clamp(246px, 21.5vw, 330px) minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-}
 article,
 .empty {
   background: white;
@@ -355,46 +281,6 @@ article .empty,
 .search button {
   font-size: 12px;
   padding: 7px 10px;
-}
-.pool {
-  max-height: clamp(400px, calc(100vh - 338px), 750px);
-  overflow: auto;
-  border-top: 1px solid var(--line);
-}
-.pool button {
-  display: block;
-  text-align: left;
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid #edf0f4;
-  border-radius: 0;
-  padding: 13px 19px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.pool button div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: var(--dim);
-  margin-bottom: 4px;
-  gap: 8px;
-}
-.pool button strong {
-  font-weight: 400;
-}
-.pool button[aria-current] {
-  background: var(--soft);
-  box-shadow: inset 3px 0 0 var(--blue);
-  color: var(--blue);
-}
-.pool button[aria-current] strong {
-  font-weight: 500;
-}
-.pool button[aria-current] .tag:not(.blue, .amber) {
-  background: #e2e8f5;
-  color: #4d5d7c;
 }
 .code {
   font-size: 12px;
@@ -752,64 +638,8 @@ textarea {
   .excerpt {
     padding: 16px;
   }
-  .split {
-    gap: 14px;
-  }
-}
-@media (max-width: 1100px) {
-  :root {
-    --rail: 0px;
-  }
-  aside {
-    position: static;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
-    padding: 10px 17px;
-    gap: 20px;
-    border-bottom: 1px solid var(--line);
-  }
-  .source,
-  nav > small,
-  nav button small,
-  nav button svg {
-    display: none;
-  }
-  .brand {
-    padding: 0;
-    flex: none;
-    font-size: 14px;
-  }
-  nav {
-    display: flex;
-    gap: 4px;
-    overflow: auto;
-  }
-  nav button {
-    margin: 0;
-    gap: 6px;
-    justify-content: center;
-  }
 }
 @media (max-width: 760px) {
-  aside {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    padding: 11px 12px 6px;
-  }
-  .brand img {
-    width: 26px;
-  }
-  .brand small {
-    display: inline;
-    margin-left: 10px;
-  }
-  nav button {
-    padding: 8px;
-    font-size: 12px;
-  }
   main {
     padding: 16px;
   }
@@ -835,19 +665,6 @@ textarea {
   }
   .filters > .link {
     justify-self: start;
-  }
-  .split {
-    grid-template-columns: 1fr;
-  }
-  .pool {
-    max-height: 161px;
-  }
-  .pool button {
-    padding: 10px 15px;
-  }
-  .left .section {
-    min-height: auto;
-    padding: 12px 15px;
   }
   .evidence {
     grid-template-columns: 1fr;
@@ -903,12 +720,265 @@ textarea {
   }
 }
 
-html:lang(en) nav button small { display: none; }
 html:lang(en) .skillset select { width: 100px; flex-shrink: 0; }
-@media (max-width: 1100px) {
-  html:lang(en) nav button { width: auto; flex: none; }
+/* Talent Match · warm neutrals, with colour reserved for evidence states. */
+:root {
+  --ink: #332f2b;
+  --dim: #675c51;
+  --bg: #f9f6f1;
+  --side: #f1ebe2;
+  --line: #e4dad0;
+  --soft: #f5ebdf;
+  --accent: #694734;
+  --blue: var(--accent);
+  --signal: #976541;
+  --espresso: #42352c;
+  --stone: #cfc1b2;
+  --positive: #216047;
+  --daylight: linear-gradient(114deg, #faf8f4, #f4eee5 50%, #eee7df 80%, #dfd4c9);
 }
+h1 { font-size: 29px; letter-spacing: -.04em }
+h2 { font-size: 16px; letter-spacing: -.018em }
+h3 { font-weight: 550 }
+header small { color: var(--accent); font-size: 12px }
+button, .button, select, input, textarea { border-color: var(--stone); border-radius: 11px }
+button, .button { border-radius: 22px; font-weight: 500 }
+button:hover, .button:hover, select:hover { border-color: #a28975; background: #faf6ee }
+.primary { background: var(--espresso); border-color: var(--espresso) }
+.primary:hover { background: #2f241c; border-color: #2f241c }
+.link, button.quote { border-radius: 3px }
+button:disabled { cursor: default }
+:focus-visible, .language-switch button:focus-visible { outline-color: var(--accent) }
+@media (prefers-reduced-motion: reduce) {
+  button, .button, input, textarea, select { transition: none }
+}
+
+/* Filters keep the selected role visible above the candidate list. */
+.filters { margin-bottom: 19px; gap: 12px 16px; align-items: end }
+.filters:has([data-pick="skill"]) {
+  display: grid;
+  grid-template-columns: minmax(0,1.7fr) minmax(0,1.5fr) repeat(2,minmax(0,1fr)) auto auto;
+}
+.filter { display: grid; gap: 4px; font-weight: 500; min-width: 0 }
+.filter select { max-width: 100%; width: 100%; height: 37px; font-size: 13px; font-weight: 400 }
+.filters .link { font-size: 13px; min-height: 37px; text-decoration: underline; text-underline-offset: 3px }
+.filters .end { font-weight: 550 }
+.tag { padding: 2px 9px; font-size: 12px; border-radius: 20px }
+.tag:not(.amber,.blue,.border) { background: #f2eee9; color: var(--dim) }
+.tag.border { border-color: var(--stone) }
+.tag.blue { color: var(--positive); background: #e7f4ec }
+.tag.amber { color: #80501d; background: #fff0d4 }
+article, .empty { border-radius: 18px; overflow: clip; box-shadow: 0 5px 16px #4f311507 }
+article .empty, .body .empty { box-shadow: none }
+.search input { background: #fcfaf7; border-radius: 20px; padding-inline: 12px }
+.eyebrow, .foot { font-size: 12px }
+
+/* Keep quoted material, direct evidence and open questions visually distinct. */
+.excerpt { background: #fcfaf7 }
+.excerpt p { color: #4d4239 }
+.evidence, td, th { border-color: var(--line) }
+.evidence p { line-height: 1.7; font-size: 13px }
+.evidence summary { padding-block: 3px; font-size: 13px }
+button.quote { font-weight: 500; line-height: 1.7; font-size: 14px; text-underline-offset: 3px }
+.state { color: var(--dim); font-weight: 500 }
+.state.direct { color: var(--positive) }
+.state.partial { color: #865318 }
+th { background: #f7f3ee; font-weight: 500 }
+tr:hover td { background: #fdfaf6 }
+.seg { border-radius: 17px }
+.seg button { border-radius: 15px; white-space: normal }
+.seg .selected { font-weight: 600 }
+.raw, .hint { border-radius: 14px }
+.hint { background: var(--soft) }
+mark { color: #4c2f18; background: #ffe0aa }
+#toast { border-radius: 16px; background: var(--espresso) }
+dialog::backdrop { background: #33271e52 }
+dialog button, dialog .button { white-space: normal }
+.modalTitle { background: #fcfaf7 }
+.modalTitle button { min-width: 36px; min-height: 36px }
+.modalTitle > div, .section h2, .evidence > div, .bar .row { min-width: 0; overflow-wrap: anywhere }
+.body input, .body textarea, .body select { font-weight: 400 }
+
 @media (max-width: 760px) {
-  html:lang(en) nav { flex-wrap: wrap; }
-  html:lang(en) nav button { white-space: normal; }
+  h1 { font-size: 24px }
+  h2 { font-size: 15px }
+  header { gap: 10px }
+  header h1 { margin-top: 3px }
+  .language-switch button[data-locale] { min-height: 32px }
+  .filters, .filters:has([data-pick="skill"]) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px 12px;
+    padding-block: 10px 6px;
+    margin-bottom: 14px;
+  }
+  .filter { gap: 3px }
+  .filter select { font-size: 12px; height: 38px }
+  .filters .link { min-height: 33px }
+  .section .link, .excerpt .link, .evidence summary { min-height: 30px }
+  .bar button, header button, .seg button, dialog button, .search button { min-height: 38px }
+  .tag, .state { font-size: 12px }
+  .detail .bar .row { gap: 8px }
+  .bar .row button { white-space: normal }
+  .search { min-width: min(100%, 220px) }
+  .modalTitle button { min-width: 40px; min-height: 40px }
+}
+/* Give longer job titles and requirements a complete row on a phone. */
+@media (max-width: 590px) {
+  .filters .filter:has([data-pick="job"], [data-pick="skill"]) {
+    grid-column: 1 / -1;
+    grid-template-columns: 82px minmax(0,1fr);
+    align-items: center;
+  }
+  .filters select { padding-inline: 8px }
+  .search input { font-size: 16px }
+}
+@media (max-width: 375px) {
+  .filters .filter:has([data-pick="job"], [data-pick="skill"]) { grid-template-columns: 1fr }
+}
+
+/* The role and requirement stay above the documents they apply to. */
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px max(4vw, (100% - 1280px) / 2);
+  background: #fffefa;
+  border-bottom: 1px solid var(--line);
+}
+.brand { flex: none; font-weight: 620; font-size: 18px; letter-spacing: -.035em; line-height: 1.2 }
+.brand img { width: 34px }
+.brand small { display: none }
+#nav { display: flex; align-items: center; gap: 3px; margin-right: auto }
+#nav button { background: transparent; border: 0; color: var(--dim); min-height: 36px }
+#nav button:hover { background: var(--bg) }
+#nav button[aria-current] { background: var(--soft); color: #633e28; font-weight: 630 }
+.mast .language-switch { border-radius: 25px; background: #f0eae1; border-color: #e6dccf }
+.mast .language-switch button[data-locale] { border-radius: 17px; min-height: 28px; color: var(--dim) }
+.mast .language-switch button[data-locale]:hover { background: #f7f3ea; color: var(--espresso) }
+.mast .language-switch button[data-locale][aria-pressed="true"] { background: white; color: var(--espresso) }
+main { width: min(92%,1280px); margin: 0 auto; padding: 18px 0 28px }
+#heading { margin-bottom: 16px; flex-wrap: wrap; gap: 11px }
+#heading h1 { font: 500 clamp(25px,2.45vw,34px)/1.22 Georgia, "Songti SC", serif; margin: 0; overflow-wrap: anywhere }
+.job-title { min-width: 0 }
+.job-title small { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .11em; margin-bottom: 3px }
+.job-title .link { min-height: 34px; text-decoration: underline; text-underline-offset: 3px; margin-left: 7px }
+.job-menu { display: grid; position: relative; place-items: center; width: 35px; height: 35px; background: #fff; border: 1px solid var(--stone); border-radius: 50% }
+.job-menu:hover { background: #f2e9de }
+.job-menu:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
+.job-menu select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.job-menu span, .resume-picker span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.requirements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(255px,100%), 1fr)); gap: 6px; padding: 5px; border-radius: 15px; background: #eee6db }
+.requirements button {
+  text-align: left;
+  justify-content: start;
+  gap: 13px;
+  padding: 8px 14px;
+  line-height: 1.34;
+  font-size: 15px;
+  white-space: normal;
+  border: none;
+  border-radius: 11px;
+  color: #503d30;
+  background: none;
+}
+.requirements button:hover { background: #ffffff80 }
+.requirements button[aria-pressed=true] { background: var(--espresso); color: white }
+.requirements button[aria-pressed=true] small { color: #eddbca }
+.requirements small { font-size: 11px; margin-bottom: 2px }
+.index { font-size: 13px; font-weight: 600; padding: 6px; background: #fffcf9aa; border-radius: 7px; min-width: 31px; text-align: center }
+.requirements [aria-pressed=true] .index { background: #ffffff23 }
+.compare-title { margin: 17px 0 11px; gap: 8px 16px }
+.compare-title h2 { font-size: 18px; font-weight: 600 }
+.compare-title .link { min-height: 31px; text-decoration: underline; text-underline-offset: 4px }
+.documents { display: grid; grid-template-columns: repeat(var(--columns), minmax(0,1fr)); gap: 14px }
+.folio { display: flex; flex-direction: column; gap: 14px; border-radius: 12px; padding: 0 21px 18px; box-shadow: 0 3px 5px #715b3f08 }
+@supports (grid-template-rows: subgrid) {
+  .folio { display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
+}
+.document-title { border-bottom: 1px solid var(--line); padding: 7px 0; display: flex; flex-wrap: wrap; gap: 5px; align-items: center }
+.resume-picker { width: 100%; min-width: 0; flex: 1 1 230px }
+.resume-picker select { width: 100%; color: var(--espresso); border-color: transparent; font-size: 14px; font-weight: 600; padding: 7px 0; border-radius: 4px; text-overflow: ellipsis }
+.resume-picker select:hover { background: var(--bg) }
+.citation { padding: 4px 0; min-width: 0 }
+.passage {
+  padding: 0;
+  width: 100%;
+  white-space: normal;
+  text-align: start;
+  display: block;
+  border: none;
+  border-radius: 2px;
+  color: #382e25;
+  font: 500 clamp(18px,1.44vw,21px)/1.45 Georgia,"Songti SC",serif;
+}
+.passage span { overflow-wrap: anywhere }
+.passage:hover { text-decoration: underline; text-decoration-color: var(--stone); text-underline-offset: 4px; background: transparent }
+.passage mark { background: #ffe4ac; color: inherit; border-radius: 2px }
+.absent { color: var(--dim); font-style: italic; margin-top: 4px }
+.finding p, .interview p { margin: 5px 0 0; line-height: 1.52; font-size: 14px }
+.finding p { color: var(--dim) }
+.folio .state { font-weight: 600; border-radius: 6px; padding: 3px 8px; font-size: 13px; background: #f1eeeb }
+.folio .state.partial { color: #874d12; background: #fdf0d9 }
+.folio .state.direct { background: #e5f4eb }
+.interview { padding: 13px 15px; border-radius: 9px; background: #f8f5f1 }
+.interview strong { display: flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; font-weight: 580 }
+.interview svg { width: 16px }
+.folio-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px; margin-top: auto }
+.folio-actions button { min-height: 38px }
+.folio-actions .link { color: var(--dim); gap: 4px }
+.disclosure, #source { font-size: 12px; color: var(--dim); text-align: center; margin-top: 18px }
+#source { margin-top: 9px }
+.record-tools { margin: 0 0 16px; border-top: 1px solid var(--line); padding-top: 15px; gap: 20px }
+.record-tools .resume-picker { max-width: 425px }
+.record-tools select { border-color: var(--stone); padding-left: 10px; border-radius: 9px }
+@media(max-width: 1140px) {
+  .mast { gap: 10px; padding-inline: 3vw }
+  #nav button { padding-inline: 9px }
+  main { width: 94% }
+  .folio { padding-inline: 14px }
+  .documents { gap: 11px }
+  .requirements button { font-size: 14px }
+  .folio-actions button { font-size: 12px }
+  .folio-actions .primary { padding-inline: 10px }
+}
+@media(max-width: 1020px) {
+  .mast { flex-wrap: wrap; gap: 8px 14px; padding-block: 10px }
+  .brand { margin-right: auto }
+  #nav { width: 100%; order: 5 }
+  #nav button { flex: 1; white-space: normal; line-height: 1.22 }
+  .requirements { grid-template-columns: repeat(auto-fit,minmax(210px,1fr)) }
+  .folio-actions .primary svg { display: none }
+}
+@media(max-width: 860px) {
+  .documents { grid-template-columns: minmax(0,1fr) }
+  .folio { display: flex; gap: 12px; padding-inline: 18px }
+  .folio-actions .primary svg { display: block }
+  .folio-actions button { min-height: 42px; font-size: 13px }
+  .passage { font-size: 19px }
+  .requirements { grid-template-columns: 1fr }
+  .requirements button { padding: 6px 12px }
+  .requirements small { display: inline; font-size: 12px; margin-right: 10px }
+  .filters:has([data-pick="skill"]) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media(max-width: 570px) {
+  main { padding-top: 11px }
+  .mast { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 6px }
+  .mast .language-switch { grid-row: 1; grid-column: 2 }
+  #nav { grid-column: 1 / -1; margin-top: 5px }
+  #nav button { font-size: 12px; min-height: 43px; padding-inline: 2px; border-radius: 8px }
+  .brand { font-size: 17px }
+  .brand img { width: 30px }
+  .requirements button { gap: 9px; font-size: 13px }
+  .requirements small { display: block; font-size: 11px }
+  .compare-title small { display: none }
+  .record-tools { gap: 9px }
+  .record-tools label { order: 2; flex-basis: 100%; max-width: none }
+  .folio { padding-inline: 14px }
+  .resume-picker select { font-size: 14px }
+  .modalTitle h2 { font-size: 17px }
+}
+@media(max-width: 385px) {
+  #nav button { font-size: 11px }
+  .folio-actions .primary svg { display: none }
+  .folio-actions button { font-size: 12px }
 }

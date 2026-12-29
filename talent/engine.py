@@ -444,6 +444,36 @@ def _evaluate(key, text):
     return "direct", explanation, 2
 
 
+def follow_up(item, en=False):
+    """Ask about the reviewed passage without changing its evidence label."""
+    skill = item["name"]
+    text = _normalize(item["quote"])
+    if item["state"] == "missing":
+        return (f"Do you have work or practice related to “{skill}”? Describe your role and the outcome."
+                if en else f"是否有与「{skill}」相关的工作或练习？如有，请说明你负责的部分和结果。")
+    if item["state"] == "partial":
+        weak = next((pattern for pattern, _ in _WEAK if pattern.search(text)), None)
+        if weak is _SUPPORT:
+            if item["key"] == "sql_weekly":
+                return ("Which parts of the weekly report did you handle? Who wrote and updated the SQL?"
+                        if en else "你和同事怎样分工？周报中的 SQL 由谁编写、谁负责更新？")
+            return (f"For “{skill}”, which steps did you take on and which did your team handle?"
+                    if en else f"围绕「{skill}」，哪些工作由你承担，哪些由同事完成？")
+        if weak is _NEGATED or weak is _LEARNING:
+            return (f"Have you tried “{skill}” in practice? If so, which parts did you do yourself?"
+                    if en else f"你实际做过「{skill}」相关的练习或工作吗？如果有，哪些步骤由你完成？")
+        if item["key"] == "sql_weekly":
+            return ("Which tool did you use to pull the data? What did you maintain independently?"
+                    if en else "周报用什么工具取数？哪些步骤由你独立维护？")
+    elif item["key"] == "sql_weekly":
+        if re.search(r"退款|\brefunds?\b", text):
+            return ("How did your query handle a refund in a later week? How did you verify net sales?"
+                    if en else "遇到跨周退款时，你的查询如何处理？怎样核对净销量？")
+        return ("How did you change and test the SQL when a reporting definition changed?"
+                if en else "周报口径变化时，你怎样修改 SQL 并验证结果？")
+    return item["question"]
+
+
 def _evidence(key, passages):
     best = ("missing", "未找到对应表述，可在面试中核实。", "")
     priority = -1

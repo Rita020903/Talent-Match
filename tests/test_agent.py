@@ -32,6 +32,25 @@ class DraftTests(TestCase):
         self.store = Store(tmp.name)
         self.q = dict(job="J01", candidate="C01", rev=0)
 
+    def test_followups_reflect_the_quote_and_the_saved_revision(self):
+        for lang in ("zh", "en"):
+            rows = self.store.view(dict(job="J01", lang=lang))["matches"][:3]
+            questions = [p["items"][0]["question"] for p in rows]
+            self.assertEqual(len(set(questions)), 3)
+            self.assertIn("tool" if lang == "en" else "工具", questions[0])
+            self.assertIn("refund" if lang == "en" else "退款", questions[1])
+            self.assertIn("SQL", questions[2])
+            for row, question in zip(rows, questions):
+                guide = self.store.generate(dict(self.q, candidate=row["candidate"],
+                                                 mode="interview", lang=lang))
+                self.assertIn(question, guide["text"])
+        changed = self.store.review(dict(self.q, status="followup", note="需要补充实例",
+                                   corrections={"sql_weekly": dict(state="missing", quote="",
+                                                                    explanation="没有可用引文")}))
+        question = changed["items"][0]["question"]
+        self.assertIn("是否有", question)
+        self.assertIn(question, self.store.generate(dict(self.q, rev=1, mode="interview"))["text"])
+
     def test_local_http_plan(self):
         with ThreadingHTTPServer(("127.0.0.1", 0), SyntheticEndpoint) as server:
             server.plan = {

@@ -2,11 +2,11 @@
 
 **[Live demo](https://rita020903.github.io/Talent-Match/?lang=en)** · [60-second tour](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Talent-Match/archive/refs/heads/main.zip)
 
-Review résumés against each job requirement. Recruiters can check the original wording, flag missing evidence and draft a hiring brief with interview questions.
+Choose a job requirement and compare the exact wording in up to three résumés. The recruiting agent flags evidence gaps, suggests a question for each passage and drafts a cited brief for human review.
 
-[![Talent Match compares C01’s résumé with three requirements. Order investigation has direct evidence, SQL ownership needs verification and English reporting is unmentioned.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Talent-Match/?lang=en)
+[![Three résumés for Operations Analyst Intern highlight “handled”, “independently” and “helped”. The evidence labels and interview questions reflect what each person wrote.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Talent-Match/?lang=en)
 
-**Does “handled the weekly report” mean the candidate maintained it independently in SQL?** Compare fictional résumés **C01** and **C02**. Click each quote to see what the candidate actually wrote.
+**Who independently maintained a weekly SQL report?** In the fictional examples, C01 handled a report, C02 described a SQL workflow and C03 helped a colleague. Open each quote, then choose **Generate brief** under C03 to see how the agent preserves that distinction.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Only use fictional résumés in the demo. Run locally for persistent reviews and the optional model integration.
 
@@ -40,8 +40,8 @@ python3 run.py
 
 On Windows use `py -3 run.py`. Open [the local workbench](http://127.0.0.1:8781/) and press Ctrl+C in the terminal to stop. No third-party packages or model keys are required. To select a free port add `--port 0`. To start with an empty database in a new folder add `--data ./blank --empty`.
 
-1. Open **Resume pool** to filter evidence by requirement or review status. **Evidence review** opens the original text and evidence for a single role. **Compare jobs** applies another checklist to the same document.
-2. Select **Generate brief** for a cited manager brief. Switch to **Interview guide** for interview questions. Click an evidence reference to see its original wording.
+1. In **Evidence review**, select a job and switch between E1, E2 and E3. Use each column’s dropdown to swap résumés. Select **Full resume** and **Compare jobs** to apply a different checklist to one document. **Resume pool** filters by requirement, evidence and review status.
+2. Choose **Generate brief** under a résumé to draft a cited manager brief for that person. Select **Interview guide** for follow-up questions. Click any evidence reference to see its source.
 3. Use **Review evidence** to revise individual evidence labels with supporting text and a note. For J01 and C01, change E2 to **Verify** and explain that the text describes detecting duplicates but leaves the fix unconfirmed. Regenerate the brief and inspect **Review history**.
 
 Create a job using **New job**. Review the suggested requirements and assign core or optional status. Import de-identified text via **Import resume**, a UTF-8 TXT file or a two-column CSV with header `title,text`. The sample workspace contains five jobs, fifteen fictional profiles and twenty evidence rules. There are no automatic hiring decisions, candidate scores or ranking. Review the original wording and confirm facts with the individual.

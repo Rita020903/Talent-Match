@@ -7,15 +7,15 @@
       "steps": [
         [
           "Read the requirement",
-          "Select Operations Analyst Intern (J01). C01 mentions weekly reports. What is missing?"
+          "For Operations Analyst Intern (J01), select E1. Compare “handled”, “independently” and “helped” in the three resumes."
         ],
         [
-          "Compare the wording",
-          "Check C02 and C03. One maintained the report independently. The other assisted a colleague."
+          "Check the source",
+          "Click the C03 quote. Which SQL tasks did this person own? Compare the interview questions for C01 and C02."
         ],
         [
-          "Verify a claim",
-          "Choose Generate brief. Open an evidence reference to check the original wording before sharing it."
+          "Draft a brief",
+          "Choose Generate brief under C03. Switch to Interview guide, then open E1 to verify the wording."
         ]
       ],
       "locate": "Locate the job selector"
@@ -25,15 +25,15 @@
       "steps": [
         [
           "核对岗位要求",
-          "在「岗位匹配」选择运营分析实习生（J01）。C01 提到了周报，还缺什么证据？"
+          "在运营分析实习生（J01）下选择 E1。三份简历分别写了「负责」「独立维护」和「协助」。"
         ],
         [
           "比较原句",
-          "切换到 C02 和 C03。一个独立维护周报，另一个协助同事完成。"
+          "点开 C03 的引文，哪些 SQL 工作由本人完成？对比 C01 和 C02 的面试追问。"
         ],
         [
           "检查推荐理由",
-          "点「生成推荐理由」，再点一条证据编号。对照简历原文，判断这句话能否写进推荐意见。"
+          "在 C03 下点「生成推荐理由」。切换至「面试提纲」并点 E1，核对原文是否保留了「协助」。"
         ]
       ],
       "locate": "定位岗位选择"
