@@ -1,0 +1,15 @@
+#demo-loading[hidden],#demo-retry[hidden]{display:none!important}
+#demo-loading{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;padding:24px;background:#f6f7fa;text-align:center;color:#1e283c;font:14px/1.55 system-ui,sans-serif}
+#demo-loading strong{font-size:22px;letter-spacing:-.03em;font-weight:600}
+#demo-loading #demo-message{margin:14px 0 4px;font-size:14px}
+#demo-loading small{color:#65738a;font-size:12px}
+#demo-loading a{color:#335ac4;text-decoration:none;font-size:13px;margin-top:18px}
+#demo-loading a:hover{text-decoration:underline}
+#demo-loading button{margin-top:16px;border:1px solid #c8d4f4;border-radius:6px;background:white;color:#2447a4;padding:7px 16px;cursor:pointer}
+#demo-loading:not(.failed) strong::after{content:"";display:block;height:3px;margin:18px auto 4px;border-radius:2px;background:linear-gradient(90deg,#d9e2f9 10%,#3a5bc5 45%,#d9e2f9 80%);background-size:200% 100%;animation:demo-busy 1.6s ease infinite}
+@keyframes demo-busy{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#demo-loading strong::after{animation:none!important}}
+#demo-label{display:inline-block;flex:none;align-self:center;max-width:100%;border-radius:5px;padding:3px 6px;margin:0 6px 0 0;background:#e9eefc;color:#3453a4;font:500 11px/1.45 system-ui,sans-serif}
+aside>#demo-label{align-self:flex-start;margin:0 0 6px 10px}
+@media(max-width:950px){#demo-label{max-width:128px;white-space:normal}aside>#demo-label{margin:5px 6px;align-self:center}}
+@media(max-width:560px){#demo-label{display:block;width:fit-content;margin:4px 6px}header:has(#demo-label){flex-wrap:wrap;height:auto}}

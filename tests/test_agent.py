@@ -1,0 +1,99 @@
+"""Check both deterministic drafts and the opt-in local model adapter."""
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from tempfile import TemporaryDirectory
+import threading
+from unittest import TestCase
+from unittest.mock import patch
+from talent import agent, engine
+from talent.store import Store, Conflict
+
+
+class SyntheticEndpoint(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        self.server.request_data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        reply = json.dumps(
+            {"choices": [{"message": {"content": json.dumps(self.server.plan)}}]}
+        ).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(reply)))
+        self.end_headers()
+        self.wfile.write(reply)
+
+
+class DraftTests(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = Store(tmp.name)
+        self.q = dict(job="J01", candidate="C01", rev=0)
+
+    def test_local_http_plan(self):
+        with ThreadingHTTPServer(("127.0.0.1", 0), SyntheticEndpoint) as server:
+            server.plan = {
+                "order": ["E1", "E3", "E2"],
+                "angles": {"E1": "task", "E2": "check", "E3": "ownership"},
+            }
+            thread = threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True)
+            thread.start()
+            try:
+                self.store.model = (
+                    f"http://127.0.0.1:{server.server_port}/v1/chat/completions",
+                    "test-model",
+                )
+                self.assertEqual(self.store.generate(self.q)["source"], "本机规则")
+                self.assertFalse(hasattr(server, "request_data"))
+                result = self.store.generate(dict(self.q, use_model=True))
+                self.assertIn("本机模型编排", result["source"])
+                self.assertEqual([i["id"] for i in result["sections"]], server.plan["order"])
+                self.assertEqual(server.request_data["model"], "test-model")
+                self.assertNotIn("C01", server.request_data["messages"][1]["content"])
+                server.plan["order"] = ["E1", "E1", "虚构证据"]
+                fallback = self.store.generate(dict(self.q, use_model=True))
+                self.assertIn("切回", fallback["source"])
+                self.assertNotIn("虚构证据", fallback["text"])
+            finally:
+                server.shutdown()
+                thread.join(2)
+
+    def test_local_only(self):
+        for address in (
+            "https://127.0.0.1:8000/model",
+            "http://example.invalid:9000/",
+            "http://localhost:9000",
+        ):
+            with self.assertRaises(ValueError):
+                agent.local_plan(address, "test", "brief", [])
+
+    def test_draft_and_review_race(self):
+        self.store.model = ("local", "example")
+
+        def change(*args):
+            self.store.review(dict(self.q, status="followup", note="需补充说明"))
+            raise ValueError("stale")
+
+        with patch.object(agent, "local_plan", side_effect=change):
+            with self.assertRaises(Conflict):
+                self.store.generate(dict(self.q, use_model=True))
+
+    def test_all_pairs_both_formats(self):
+        for j in engine.jobs():
+            for r in engine.resumes():
+                items = agent.evidence(j, r)
+                for m in agent.MODES:
+                    d = agent.compose(j, r, items, m)
+                    self.assertEqual({x["id"] for x in items}, {x["id"] for x in d["sections"]})
+                    for x in items:
+                        if x["quote"]:
+                            self.assertIn(x["quote"], d["text"])
+                        if x["state"] != "direct":
+                            self.assertNotIn(
+                                x["name"] + " [" + x["id"] + "]",
+                                d["summary"].split("包括")[-1].split("。")[0]
+                                if "包括" in d["summary"]
+                                else "",
+                            )

@@ -1,0 +1,27 @@
+html:lang(en) #nav button > span > small {display:none}
+/* Keep the control legible even inside narrow navigation rails. */
+.language-switch {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  flex:0 0 auto; gap:2px !important; padding:3px !important; width:fit-content !important;
+  background:#f3f5f9; border:1px solid #dee4ed; border-radius:8px;
+  line-height:1; align-self:center; white-space:nowrap; vertical-align:middle;
+}
+.language-switch button[data-locale] {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  flex:none; color:#526274; background:transparent; border:0; box-shadow:none;
+  font:600 12px/1.25 system-ui,sans-serif; letter-spacing:0; border-radius:5px;
+  width:auto !important; min-width:35px; min-height:26px; height:auto;
+  padding:5px 8px !important; margin:0; cursor:pointer;
+}
+.language-switch button[data-locale][aria-pressed="true"] {
+  background:white; color:#224eb0; box-shadow:0 1px 3px #192c511c;
+}
+.language-switch button[data-locale]:hover { color:#183e90; background:#e7edfa }
+.language-switch button:focus-visible { outline:2px solid #4266ca; outline-offset:1px }
+aside > .language-switch {margin:4px 0 15px 10px;align-self:flex-start}
+@media(max-width:950px) {
+  aside > .language-switch {margin:5px 6px; align-self:center}
+  header:has(.language-switch), header > div:has(> .language-switch) {flex-wrap:wrap; height:auto; row-gap:6px}
+}
+html:lang(en) :is(th,td,button,label) {word-break:normal}
+html:lang(en) :is(th,td,button,label,p) {overflow-wrap:break-word}
