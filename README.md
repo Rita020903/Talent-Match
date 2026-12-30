@@ -4,6 +4,8 @@
 
 Choose a job requirement and compare the exact wording in up to three résumés. The recruiting agent flags evidence gaps, suggests a question for each passage and drafts a cited brief for human review.
 
+**Right verdict, wrong reasons.** The old product credited warehouse work to an applicant and missed their promotion work. On 24 additional development examples, the revised rules got 21 right and still missed three documented duties. [Replay both versions and inspect the briefs](docs/product-evaluation.md). Try **J02 → Import resume → Try warehouse handoff → Save resume and match**. E2 should be supported and E3 should need verification.
+
 **Who owned the report?** I tested Qwen2.5-1.5B-Instruct locally on fictional work histories across five roles. It marked every claim as supported, getting 22 of 44 right. Describing missing evidence first and rewording the instructions yielded 40 of 44 on the same examples but missed two documented duties. I also checked 12 generated briefs. One credited the writer with a colleague’s work.
 
 [Compare two misses](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [Inspect the draft](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#G12) · [Bilingual study and reproduction](docs/model-evaluation.md)
@@ -32,7 +34,7 @@ Select **Operations Analyst Intern (J01)** and compare the wording for **Own wee
 
 | Sample | Words in the résumé | What a recruiter can use |
 | --- | --- | --- |
-| C01 | “handled the weekly report” | Ask which tool they used and which steps they owned. The duplicate-order example stands on its own. |
+| C01 | “handled the weekly report” | Ask which tool they used and which steps they owned. They found duplicates. Ask who checked the fix. |
 | C02 | “Maintained a weekly SQL report independently” | Cite the example and ask how they handled refunds. |
 | C03 | “Helped a colleague maintain a weekly SQL report” | Preserve “helped” in the brief. Ask which queries they personally maintained. |
 
@@ -52,7 +54,7 @@ On Windows use `py -3 run.py`. Open [the local workbench](http://127.0.0.1:8781/
 
 1. In **Evidence review**, select a job and switch between E1, E2 and E3. Use each column’s dropdown to swap résumés. Select **Full resume** and **Compare jobs** to apply a different checklist to one document. **Resume pool** filters by requirement, evidence and review status.
 2. Choose **Generate brief** under a résumé to draft a cited manager brief for that person. Select **Interview guide** for follow-up questions. Click any evidence reference to see its source.
-3. Use **Review evidence** to revise individual evidence labels with supporting text and a note. For J01 and C01, change E2 to **Verify** and explain that the text describes detecting duplicates but leaves the fix unconfirmed. Regenerate the brief and inspect **Review history**.
+3. Use **Review evidence** to revise individual evidence labels with supporting text and a note. For J01 and C01, keep E2 at **Verify**, narrow its quote to the duplicate check and explain that the fix remains unconfirmed. Regenerate the brief and inspect **Review history**.
 
 Create a job using **New job**. Review the suggested requirements and assign core or optional status. Import de-identified text via **Import resume**, a UTF-8 TXT file or a two-column CSV with header `title,text`. The sample workspace contains five jobs, fifteen fictional profiles and twenty evidence rules. There are no automatic hiring decisions, candidate scores or ranking. Review the original wording and confirm facts with the individual.
 

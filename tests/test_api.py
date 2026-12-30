@@ -183,7 +183,7 @@ class ApiTests(TestCase):
         brief = self.post("generate", self.pair)
         self.assertEqual(brief["mode"], "brief")
         self.assertIn("排查重复记录", brief["text"])
-        self.assertEqual([i["id"] for i in brief["sections"]], ["E2", "E1", "E3"])
+        self.assertEqual([i["id"] for i in brief["sections"]], ["E1", "E2", "E3"])
         interview = self.post("generate", dict(self.pair, mode="interview"))
         self.assertEqual(interview["sections"][0]["id"], "E1")
         for item in interview["sections"]:
@@ -196,7 +196,7 @@ class ApiTests(TestCase):
         saved = self.post("review", self.review)
         self.assertEqual(saved["rev"], 1)
         corrected = saved["items"][1]
-        self.assertEqual((corrected["auto"], corrected["state"]), ("direct", "partial"))
+        self.assertEqual((corrected["auto"], corrected["state"]), ("partial", "partial"))
         self.assertTrue(corrected["revised"])
         self.assertNotEqual(corrected["original"], corrected["quote"])
         self.post("review", self.review, 409)
@@ -208,9 +208,21 @@ class ApiTests(TestCase):
         self.assertEqual(self.get()["matches"][0], saved)
         current = self.post("review", dict(self.review, rev=1, status="reviewed", corrections={}))
         self.assertEqual([v["rev"] for v in current["history"]], [1, 2])
-        self.assertEqual(current["items"][1]["state"], "direct")
+        self.assertEqual(current["items"][1]["state"], "partial")
         self.assertFalse(current["items"][1]["revised"])
         self.assertNotIn("仍需复查修正结果", self.post("generate", dict(self.pair, rev=2))["text"])
+
+    def test_review_can_still_downgrade_a_direct_finding(self):
+        # C01 now starts uncertain. Use C02 to test the direct-to-verify path.
+        pair = dict(self.pair, candidate="C02")
+        correction = dict(state="partial", quote="核对订单明细", explanation="需再次确认复查细节")
+        saved = self.post("review", dict(pair, status="followup", note="就原文追加核实",
+                                         corrections={"order_check": correction}))
+        item = saved["items"][1]
+        self.assertEqual((item["auto"], item["state"]), ("direct", "partial"))
+        draft = self.post("generate", dict(pair, rev=1))
+        self.assertIn("需再次确认复查细节", draft["text"])
+        self.assertNotIn("排查订单异常", draft["summary"].split("。")[0])
 
     def test_racing_review_writes_have_one_winner(self):
         barrier = Barrier(2)
@@ -234,7 +246,7 @@ class ApiTests(TestCase):
         self.assertEqual({r["履历编号"] for r in rows}, {"C01", "C02"})
         item = next(r for r in rows if r["履历编号"] == "C01" and r["能力"] == "排查订单异常")
         self.assertEqual(item["修订号"], "1")
-        self.assertEqual(item["初始状态"], "有直接证据")
+        self.assertEqual(item["初始状态"], "待核实")
         self.assertEqual(item["当前状态"], "待核实")
         self.assertEqual(item["原文证据"], "排查重复记录")
         self.assertEqual(item["复核备注"], "'=1+1")

@@ -149,6 +149,7 @@ function importForm(copy) {
     "简历库　 /　 匿名工作经历",
     `<p class="hint">请用虚构或经授权、已脱敏的工作经历。勿填姓名、联系方式或敏感个人信息。相同正文只保存一次。</p>
  ${!copy && job?.id === "J01" ? btn("ownershipCase", "试用分工示例", "", "link") : ""}
+ ${!copy && job?.id === "J02" ? btn("warehouseCase", "试用仓库分工示例", "", "link") : ""}
  <form id="resumeForm" class="form"><label>履历标题<input name="title" value="${copy ? h(resume.title) : ""}" required maxlength="64" placeholder="例如 零售运营 · 活动策划"></label>
  <label>履历正文<textarea name="text" required maxlength="12000" rows="8" placeholder="粘贴项目、任务和成果。">${copy ? h(resume.text) : ""}</textarea></label>
  <label class="file">或读取 TXT 文件<input type="file" id="txt" accept="text/plain,.txt"></label>
@@ -233,6 +234,15 @@ function saveDraft() {
 }
 async function click(b) {
   const { act, id } = b.dataset;
+  if (act === "warehouseCase") {
+    const { title, text } = $("#resumeForm").elements;
+    if (title.value || text.value) return say("请先清空标题和正文，避免覆盖已填写的内容。");
+    title.value = Lang.en ? "Example · Promotions and stock alerts" : "分工示例 · 促销与库存";
+    text.value = Lang.en
+      ? "I updated product listings, launched a promotional campaign and reconciled store spend in Excel. The warehouse monitored inventory alerts. I only filed product images."
+      : "我更新上架商品的规格和主图，配置并上线折扣活动，用 Excel 核对两店消耗。低库存告警由仓库跟踪，我只归档主图。";
+    return text.focus();
+  }
   if (act === "ownershipCase") {
     const { title, text } = $("#resumeForm").elements;
     if (title.value || text.value) return say("请先清空标题和正文，避免覆盖已填写的内容。");

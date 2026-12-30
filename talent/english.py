@@ -161,6 +161,11 @@ _COMPONENTS = {
     "寻访动作": "sourcing work", "排期动作": "scheduling tasks",
 }
 _REASONS = {
+    "已找到异常排查经历，尚需核实本人是否复查了修正结果。": "The issue was investigated. Check whether the writer also verified the fix.",
+    "有库存相关表述，尚需核实本人是否跟踪了库存预警。": "Inventory is mentioned. Confirm who monitored alerts.",
+    "尚需核实本人是否同时负责实验设计和结果复盘。": "Check who designed the experiment and reviewed its results.",
+    "原文对同一职责有冲突表述，需核实本人承担的范围。": "There are conflicting descriptions of ownership. Verify the scope.",
+    "原文描述了订单异常排查和修正后的复查。": "The passage describes both the order anomaly and verification of the fix.",
     "原文把任务归给其他人或整个团队，请核实本人实际负责的步骤。": "The passage credits someone else or a team. Check which steps the candidate performed.",
     "SQL、周报和独立维护出现在不同任务中，请确认周报本身如何取数。": "SQL and weekly reporting may refer to different tasks. Check how the report itself got its data.",
     "原文有否定或由他人负责的表述，需核实本人实际承担的工作。": "The passage denies responsibility or credits someone else. Verify the candidate’s role.",

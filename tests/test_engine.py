@@ -50,11 +50,12 @@ class RetrievalTests(unittest.TestCase):
 
     def test_original_case(self):
         text = self.cv["text"]
-        self.assertEqual(self.states(text), ["partial", "direct", "missing"])
+        self.assertEqual(self.states(text), ["partial", "partial", "missing"])
         sql, order, english = self.items(text)
         self.assertIn("周报", sql["quote"])
         self.assertIn("是否使用 SQL", sql["explanation"])
         self.assertIn("排查重复记录", order["quote"])
+        self.assertIn("是否复查", order["explanation"])
         self.assertFalse(english["quote"])
         self.assertIn("独立", sql["question"])
 

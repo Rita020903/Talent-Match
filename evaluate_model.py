@@ -10,7 +10,7 @@ import re
 import time
 
 from study_cases import fixtures
-from talent import engine
+import study_engine_v1 as engine  # Freeze the comparator paired with the original model study.
 
 REPORT = Path(__file__).resolve().parent / "docs" / "qwen-local.json"
 MODEL = "Qwen2.5-1.5B-Instruct"

@@ -1,5 +1,5 @@
 """Fictional work samples. References describe evidence in text, never a hiring decision."""
-from talent.engine import jobs, resumes
+from study_engine_v1 import jobs, resumes
 
 ROLES = ["Operations Analyst Intern", "E-commerce Operations Specialist", "Recruiting Operations Specialist",
          "Data Product Manager", "Growth Analyst"]

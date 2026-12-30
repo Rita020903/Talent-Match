@@ -39,7 +39,7 @@ let cases, byId, current, instructions, reversed;
 const variants = {
   primary: t("Qwen · Primary", "Qwen 主测"),
   reverse: t("Qwen · Reworded", "Qwen 改写复测"),
-  engine: t("Rule check", "规则映射")
+  engine: t("Original rules", "原版规则")
 };
 const skillNames = {
   sql_weekly: "Weekly SQL reporting", order_check: "Investigate order anomalies",
@@ -98,7 +98,7 @@ function intro(model) {
     <h1>${t("What does the résumé actually support?", "简历原文能支持哪些推荐理由？")}</h1>
     <p>${esc(model)} · ${t("Local run on fictional résumés in Chinese. English translations are for reference. Scores show primary passes for each task.",
       "本机实测回放，使用虚构简历和中文提问。各组分别统计主测通过数，不给候选人打分。")}
-      <a href="qwen-local.json">${t("Raw JSON", "原始记录")}</a></p>`;
+      <a href="https://github.com/Rita020903/Talent-Match/blob/main/docs/product-evaluation.md${zh ? '#中文' : ''}">${t("Compare the revised app", "对比修订后的工作台")}</a> · <a href="qwen-local.json">${t("Raw JSON", "原始记录")}</a></p>`;
 }
 
 function filters() {
@@ -142,8 +142,8 @@ function filters() {
       ? t("The primary run always answered SUPPORTED. ", "主测每题都答 SUPPORTED。") : "";
     el("guide").textContent = scope + " " + constant + (pairs.length ? t(
       `Both answers passed in ${both}/${pairs.length} primary pairs. `, `主测 ${pairs.length} 对中 ${both} 对两题都答对。`) : "") + t(
-      `Reworded prompts passed ${reverse}/${rows.length} and rules passed ${engine}/${rows.length}. VERIFY means ask a question, never reject.`,
-      `改写复测通过 ${reverse}/${rows.length}，规则映射通过 ${engine}/${rows.length}。「待核实」需要追问，不能用来淘汰候选人。`);
+      `Reworded prompts passed ${reverse}/${rows.length} and the original rules passed ${engine}/${rows.length}. VERIFY means ask a question, never reject.`,
+      `改写复测通过 ${reverse}/${rows.length}，原版规则映射通过 ${engine}/${rows.length}。「待核实」需要追问，不能用来淘汰候选人。`);
   }
 }
 
@@ -211,7 +211,7 @@ function decisions(row) {
     <div class="result">
       <h3>${t("Evidence check", "核对依据")}</h3>
       <p>${esc(rule(row))}</p>
-      <div class="skills"><strong>${t("Rule check", "规则逐项核对")}</strong>${skills}</div>
+      <div class="skills"><strong>${t("Original rules", "原版规则逐项核对")}</strong>${skills}</div>
       <p class="note">${t("The exploratory retest puts VERIFY first and rephrases the instructions. For comparison, the rule check shows SUPPORTED only when every tested requirement has direct evidence.",
         "探索性复测先写 VERIFY，并改写标签说明。本次对照将规则逐项核对的结果映射为一个代号，所有待查要求都有直接证据才记为 SUPPORTED。")}</p>
     </div>

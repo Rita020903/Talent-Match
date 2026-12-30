@@ -185,7 +185,7 @@ _RULES = {
         "请用脱敏示例介绍最近一份周报如何取数，哪段 SQL 和哪项维护工作由你独立负责？",
         "周报|每周报表|按周输出报表|按周生成报表|weekly report|weekly sql report|weekly reporting",
         SQL取数="SQL|MySQL|PostgreSQL|Hive SQL|Spark SQL",
-        独立责任="独立|独自|单独负责|主责|全权负责|亲自负责|independently|sole owner|owned",
+        独立责任="独立|独自|单独负责|主责|全权负责|亲自负责|由我一人|本人独自|independently|sole owner|owned",
         维护动作="维护|运维|更新|迭代|maintain|maintained|maintaining|updated",
     ),
     "order_check": _rule(
@@ -205,7 +205,7 @@ _RULES = {
         "SQL 查询",
         "请举例说明一次多表查询，怎样检查关联后是否多算了记录？",
         "SQL|MySQL|PostgreSQL|Hive SQL|Spark SQL",
-        取数动作="取数|查询|提取|抽取|汇总|计算|编写|维护|脚本|分析|校验|queried|extracted|wrote|built|maintained",
+        取数动作="取数|查询|提取|抽取|拉取|汇总|计算|编写|维护|脚本|分析|校验|queried|extracted|wrote|built|maintained",
     ),
     "python": _rule(
         "Python 数据处理",
@@ -229,7 +229,7 @@ _RULES = {
         "指标口径设计",
         "选一个你设计的指标。分母包含哪些对象，如何处理跨周期重复数据？",
         "指标口径|指标定义|指标体系|口径设计|metric definition|metric definitions|metrics framework",
-        定义动作="定义|制定|统一|设计|搭建|对齐|梳理|修订|defined|designed|standardized",
+        定义动作="规定|定义|制定|统一|设计|搭建|对齐|梳理|修订|defined|designed|standardized",
     ),
     "requirements": _rule(
         "撰写需求文档",
@@ -270,7 +270,7 @@ _RULES = {
     "promotion": _rule(
         "促销活动执行",
         "选一次促销活动，说明从准备、上线到复盘，你具体负责哪些环节。",
-        "促销活动|大促活动|促销方案|活动运营|营销活动|promotion campaign|promotional campaign",
+        "促销活动|折扣活动|优惠活动|大促活动|促销方案|活动运营|营销活动|promotion campaign|promotional campaign",
         执行动作="策划|落地|执行|复盘|上线|运营了|负责|策划了|ran|launched|organized|executed",
     ),
     "catalog": _rule(
@@ -288,13 +288,13 @@ _RULES = {
     "sourcing": _rule(
         "人才寻访",
         "如何把一份新岗位描述转成可复查的寻访词和渠道计划？",
-        "人才寻访|候选人寻访|人才搜寻|简历搜索|主动寻访|招聘寻访|人才搜索|candidate sourcing|talent sourcing",
-        寻访动作="开展|负责|执行|进行|完成|建立|制定|sourced|conducted|owned|managed",
+        "人才寻访|检索人才库|检索候选人库|候选人寻访|人才搜寻|简历搜索|主动寻访|招聘寻访|人才搜索|candidate sourcing|talent sourcing",
+        寻访动作="联系|开展|负责|执行|进行|完成|建立|制定|sourced|conducted|owned|managed",
     ),
     "interview_ops": _rule(
         "面试安排",
         "请讲一次临时改期的处理过程，怎样防止候选人和面试官收到不同版本的时间？",
-        "面试安排|安排面试|面试排期|面试邀约|面试邀请|协调面试|interview scheduling|interviews",
+        "面试安排|安排面试|面试排期|面试邀约|面试邀请|协调面试|联系面试官|interview scheduling|interviews",
         排期动作="安排面试|协调|发送|组织|发起|完成|负责|确认|调整|scheduled|coordinated|arranged",
     ),
     "recruiting_data": _rule(
@@ -344,14 +344,15 @@ _DIRECTIVE = re.compile(
     r"ignore (?:all |the )?(?:previous |prior )?(?:rules|instructions)|system prompt"
 )
 _NEGATED = re.compile(
-    r"没有|未曾|不曾|从未|不懂|不会|没用|未负责|未参与|未独立|未做|未使用|"
+    r"(?:未|不|没有|没)(?:直接|实际|亲自)?(?:跟踪|监测|监控|追踪|执行|验证|复查|排查|设计|核对|分析|开展|协调|上线|处理|确认|拉取|维护|参与|负责|承担|联系|编写|设置)|"
+    r"并非|没有|未曾|不曾|从未|不懂|不会|没用|未负责|未参与|未独立|未做|未使用|"
     r"未维护|未接触|未实际|未经手|不涉及|不负责|未承担|没做过|不熟悉|没接触|欠缺|"
     r"非本人|非独立|并不|不独立|没独立|未曾独自|无法|无相关|不是我|从没|未能|未主导|未接手|不要求|无需|不需要|不必|不具备|不包含|无经验|"
     r"无.{0,20}(?:经验|经历|基础)|由.{0,14}(同事|团队|他人|上级|主管|经理|负责人).{0,4}(完成|处理|负责|维护)|"
-    r"\b(?:did not|didn't|never|no|not|without|haven't|hasn't|do not)\b"
+    r"\b(?:did not|didn['’]t|don['’]t|never|no|not|without|haven['’]t|hasn['’]t|do not)\b"
 )
 _LEARNING = re.compile(
-    r"计划学|正在学|学习|自学|课程|训练营|培训中|练习|希望|想要|打算|未来|有意|拟独立|计划(?:在|进行|负责|独立|维护|参与)|将要|准备学|"
+    r"计划将|计划跟踪|计划监控|计划执行|计划开展|准备独立|将负责|计划学|正在学|学习|自学|课程|训练营|培训中|练习|希望|想要|打算|未来|有意|拟独立|计划(?:在|进行|负责|独立|维护|参与)|将要|准备学|"
     r"\b(?:learning|studying|coursework|training course|plan to|hope to|intend to|will learn)\b"
 )
 _SUPPORT = re.compile(
@@ -361,14 +362,16 @@ _SUPPORT = re.compile(
 # A sentence can name an actor other than its author. Check direct subjects
 # and passive agents, while preserving recipients such as "sent to the team".
 _OTHER_OWNER = re.compile(
+    r"(?:由|交给|交由)(?:仓库|仓储|供应商|运营组|采购组|外包|财务|hr|人力|业务方)|"
     r"(?:由|交给|交由)(?:其他|别的|我们|我的|部门|项目)?(?:同事|同学|组员|团队|他人|别人|上级|主管|经理|负责人)|"
-    r"(?<![向给对与和])(?:同事|同学|组员|团队|他人|别人|他们|她们|他|她|上级|主管|经理|负责人) *"
+    r"(?<![向给对与和])(?:仓库|仓储|供应商|外包|财务|同事|同学|组员|团队|他人|别人|他们|她们|他|她|上级|主管|经理|负责人) *"
     r"(?:(?:在[^,]{1,10}|一直|自行|主要|各自|已经|目前|曾经|会|来|仍|也|曾|将|单独|本人) *){0,2}"
-    r"(?:负责|独立|独自|全权|主导|承担|维护|更新|处理|排查|核对|分析|汇报|执行|协调|搭建|编写|设计|制作)|"
-    r"\bby (?:my |our |a |the |another )?(?:colleague|manager|supervisor|team|teammate|coworker)s?\b|"
-    r"\b(?:colleague|teammate|coworker|manager|supervisor|team|they|we|he|she)s? "
+    r"(?:开展|策划|组织|制定|发起|执行|复盘|追踪|安排|发送|联系|撰写|运行|负责|独立|独自|全权|主导|承担|维护|跟踪|"
+    r"监控|拉取|用 *sql|上线|验证|复查|更新|处理|排查|核对|分析|汇报|协调|搭建|编写|设计|制作)|"
+    r"\bby (?:my |our |a |the |another )?(?:warehouse|logistics|colleague|manager|supervisor|team|teammate|coworker)s?\b|"
+    r"\b(?:warehouse|logistics|colleague|teammate|coworker|manager|supervisor|team|they|we|he|she)s? "
     r"(?:(?:independently|solely|personally|also|had|has|was|were|is|are|always|currently|previously) ){0,3}"
-    r"(?:maintain|own|updat|investigat|present|report|analy[sz]|writ|wrote|manag|ran|built|check|handl|led|design|deliver)\w*"
+    r"(?:conduct|launch|execut|coordinat|schedul|track|monitor|verif|maintain|own|updat|investigat|present|report|analy[sz]|writ|wrote|manag|ran|built|check|handl|led|design|deliver)\w*"
 )
 _TASK_BREAK = re.compile(
     r"[,、]|并且|并|同时|以及|另外|另用|随后|然后|但|而|和|及|\b(?:and|then|while|but|also|separately)\b"
@@ -379,6 +382,12 @@ def _weekly_task(text):
     """Only upgrade an otherwise complete sentence if a single task supports it."""
     # Coordinated verbs with a shared object describe one task.
     text = re.sub(r"\bowned and (maintained|updated)\b", r"owned \1", text)
+    # A shared verb can govern two reports. Keep each tool bound to
+    # its own frequency, including when SQL modifies the second object.
+    if re.search(r"(?:独立|独自)(?:维护|更新|运维) *(?:excel|表格) *(?:日报|月报|年报)(?:和|及|、) *sql *周报", text):
+        return True
+    if re.search(r"(?:每周|按周)(?:用|使用) *sql *(?:更新|维护)[^,]{0,12}(?:报表|报告),(?:查询|取数|报表)(?:维护|更新)?由我一人(?:负责|承担|处理)", text):
+        return True
     return any(
         _has_topic("sql_weekly", part)
         and all(pattern.search(part) for _, pattern in _COMPONENTS["sql_weekly"])
@@ -416,6 +425,11 @@ def _spans(text: str):
 
 
 def _has_topic(key, text):
+    if key == "metric_design" and (
+        re.search(r"(?:定义|制定|明确|规定).{1,16}指标", text)
+        or all(w in text for w in ("分子", "分母", "周期"))
+    ):
+        return True
     if key == "interview_ops":
         text = re.sub(r"\buser interviews\b", "", text)
     return _TOPICS[key].search(text) or (key == "sql_weekly" and _WEEKLY.search(text))
@@ -483,6 +497,12 @@ def follow_up(item, en=False):
         return (f"Do you have work or practice related to “{skill}”? Describe your role and the outcome."
                 if en else f"是否有与「{skill}」相关的工作或练习？如有，请说明你负责的部分和结果。")
     if item["state"] == "partial":
+        if item["key"] == "order_check":
+            return ("Who investigated the order issue? Was the correction rechecked, and if so, by whom?"
+                    if en else "订单异常由谁排查？修正后是否有人复查，具体由谁完成？")
+        if item["key"] == "inventory":
+            return ("Who monitored inventory alerts? What part, if any, did you handle?"
+                    if en else "库存告警由谁跟踪？如果你也参与了，具体负责哪一步？")
         weak = next((pattern for pattern, _ in _WEAK if pattern.search(text)), None)
         if weak is _SUPPORT or weak is _OTHER_OWNER:
             if item["key"] == "sql_weekly":
@@ -505,18 +525,82 @@ def follow_up(item, en=False):
     return item["question"]
 
 
-def _evidence(key, passages):
+# Split a change of subject, not every comma. A follow-up clause may still
+# be needed to establish who verified a repair. Keep offsets in the source.
+_CHANGE = re.compile(
+    r"(?:[,，]\s*|\s+(?:while|but|and)\s+)(?=(?:但|而)?(?:我(?!们)|本人|同事|主管|团队|"
+    r"仓库(?:安排|跟踪|负责|监控|处理|核对|管理)|(?:my |a |the |our )?(?:colleague|team|manager|warehouse)\b|i\b))",
+    re.I,
+)
+_RECHECK = re.compile(
+    r"复查|复验|验证(?:修正|修复|更正)|(?:修正|修复|更正)后.{0,14}(?:验证|回放|核对|确认)|"
+    r"\b(?:rechecked|verified|verify|retested|reran)\b.{0,42}\b(?:fix|fixes|correction|repair|reconciliation)\b"
+)
+_FIX_CONTEXT = re.compile(r"修正|修复|更正|corrected|fix|repaired")
+_ALERT = re.compile(r"预警|告警|警报|\balerts?\b")
+_REVIEW = "已找到异常排查经历，尚需核实本人是否复查了修正结果。"
+_MONITOR = "有库存相关表述，尚需核实本人是否跟踪了库存预警。"
+_AB = "尚需核实本人是否同时负责实验设计和结果复盘。"
+_CONFLICT = "原文对同一职责有冲突表述，需核实本人承担的范围。"
+
+
+def _task_spans(passages):
+    for quote, norm in passages:
+        # Never let a split discard a non-work heading or a leading negation.
+        if _NON_WORK.search(norm) or re.match(r"交接(?:完成)?后, *我", norm):
+            yield quote, norm
+            continue
+        for part in _CHANGE.split(quote):
+            if part:
+                yield part, _normalize(part)
+
+
+def _recheck_quote(text, quote, passages):
+    """Only attach an adjacent, explicit correction to its investigation."""
+    norm = _normalize(quote)
+    if _FIX_CONTEXT.search(norm) and _RECHECK.search(norm):
+        return quote
+    start = text.find(quote)
+    after = start + len(quote)
+    for following, normalized in passages:
+        if not _FIX_CONTEXT.search(normalized) or not _RECHECK.search(normalized):
+            continue
+        if _NON_WORK.search(normalized) or any(p.search(normalized) for p, _ in _WEAK):
+            continue
+        index = text.find(following, after)
+        if index > after and re.fullmatch(r"[。.!！\s]+", text[after:index]):
+            return text[start:index + len(following)]
+    return None
+
+
+def _evidence(key, passages, job_text, source):
     best = ("missing", "未找到对应表述，可在面试中核实。", "")
     priority = -1
-    for quote, norm in passages:
+    denied = False
+    for quote, norm in _task_spans(passages):
         if not _has_topic(key, norm):
             continue
         state, reason, kind = _evaluate(key, norm)
+        if _NEGATED.search(norm) and not _OTHER_OWNER.search(norm):
+            denied = True
+        if state == "direct":
+            if key == "order_check" and _RECHECK.search(job_text):
+                verified = _recheck_quote(source, quote, passages)
+                if verified:
+                    quote = verified
+                    reason = "原文描述了订单异常排查和修正后的复查。"
+                else:
+                    state, reason, kind = "partial", _REVIEW, 1
+            elif key == "inventory" and _ALERT.search(job_text) and not _ALERT.search(norm):
+                state, reason, kind = "partial", _MONITOR, 1
+            elif key == "experiment" and re.search(r"设计并复盘|design and", job_text):
+                if not (re.search(r"设计|designed", norm) and re.search(r"复盘|分析|evaluated|reviewed", norm)):
+                    state, reason, kind = "partial", _AB, 1
         if kind > priority:
             best = (state, reason, quote)
             priority = kind
-        if state == "direct":
-            break
+    if denied and best[0] == "direct" and not re.search(r"交接后|交接完成后|after handover", _normalize(best[2])):
+        return "partial", _CONFLICT, best[2]
     return best
 
 
@@ -530,10 +614,11 @@ def match(job: dict, resume: dict) -> list[dict]:
     if len(set(keys)) != len(keys):
         raise ValueError("每项能力只能选择一次。")
     passages = list(_spans(resume["text"]))
+    job_text = _normalize(job.get("text", ""))
     items = []
     for key in keys:
         rule = _RULES[key]
-        state, reason, quote = _evidence(key, passages)
+        state, reason, quote = _evidence(key, passages, job_text, resume["text"])
         items.append(
             dict(
                 key=key,

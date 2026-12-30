@@ -2,6 +2,8 @@
 
 [中文](#中文) · [Two missed examples](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [Generated draft](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#G12) · [Raw outputs and prompts](qwen-local.json)
 
+> This study retains its original rule baseline. [Compare the revised product](product-evaluation.md).
+
 **“A colleague independently maintained weekly SQL reports. I only styled charts.”** The first prompt credited the writer with SQL reporting. A revised prompt asked for verification. In a separate writing task Qwen credited the writer again. [Compare the screening decision](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#S02) with [the generated rationale](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#G12).
 
 I would show recruiters the subject, action and tool together, keep the original sentence visible, and send ambiguous cases to review. A candidate can have a skill without documenting it here. These checks measure evidence in fictional text. They cannot establish who should be hired.
@@ -30,7 +32,7 @@ The local 4-bit Qwen2.5-1.5B-Instruct model answered SUPPORTED on all 44 first-p
 | [S10 · Future plan](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#S10) | After handover the writer planned to maintain the report independently. | A plan was treated as completed work. |
 | [M07 · Missing one duty](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#M07) | The writer handled listings and promotions. The warehouse monitored stock alerts. | Qwen marked every required duty as supported. The Excel bonus could not fill the gap. |
 
-I also mapped the existing [app evidence states](../talent/engine.py) to a separate comparison. Every tested item had to be direct to count as SUPPORTED. Partial and missing evidence both map to VERIFY. The product itself shows each item and never ranks applicants. This mapping flagged [five fully evidenced role examples](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=match&result=engine_missed) for review. In [M16](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#M16), specifying the refund-rate numerator, denominator and time window demonstrates metric design even without the phrase “define metrics”. I would keep these paraphrases in the review queue.
+I also mapped the [original app evidence states](../study_engine_v1.py) to a separate comparison. Every tested item had to be direct to count as SUPPORTED. Partial and missing evidence both map to VERIFY. The product itself shows each item and never ranks applicants. This mapping flagged [five fully evidenced role examples](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=match&result=engine_missed) for review. In [M16](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#M16), specifying the refund-rate numerator, denominator and time window demonstrates metric design even without the phrase “define metrics”. I would keep these paraphrases in the review queue.
 
 ## Can a recruiter reuse the draft?
 
@@ -59,6 +61,8 @@ The quote check is automatic. The rationale and follow-up checks are **AI-assist
 
 ## 中文
 
+> 这份历史记录保留当时的应用规则。新版工作台已单独复测。[查看修订前后逐项对照](product-evaluation.md#中文)
+
 [回放两次漏判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=screen&result=reverse_missed) · [岗位匹配误判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#M07) · [推荐理由与原文](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#G12)
 
 **「同事独立维护 SQL 周报，我只做图表美化。」** 首轮模型把维护工作算给了本人。改写提示后，模型要求核实。让它独立生成推荐理由时，它又把同事的工作写给了本人。我的产品取舍是让招聘人员看到完整原句，逐项核对谁做了什么、用了什么工具。证据不足的履历保留在复核队列。
@@ -83,7 +87,7 @@ The quote check is automatic. The rationale and follow-up checks are **AI-assist
 - [S10](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#S10) 交接后只是计划独立维护，模型当成已经做过。
 - [M07](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#M07) 上架和促销是本人工作，低库存告警由仓库跟踪。模型判全部必备项都有据。Excel 加分项不能填补这一缺口。
 
-我另用公开应用的逐项规则对照。只有所查项全部为直接证据才记为 SUPPORTED，其余归入 VERIFY。这个映射仅用于评测。10 份覆盖全部必备项的例子里，[5 份被规则标为仍需核实](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=match&result=engine_missed)。例如 [M16](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#M16) 写明制定退款率分子、分母和周期，已经体现定义口径的能力。若只保留规则直接命中的人，就会漏掉这类具体写法。
+我另用原版应用的逐项规则对照。只有所查项全部为直接证据才记为 SUPPORTED，其余归入 VERIFY。这个映射仅用于评测。10 份覆盖全部必备项的例子里，[5 份被规则标为仍需核实](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=match&result=engine_missed)。例如 [M16](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#M16) 写明制定退款率分子、分母和周期，已经体现定义口径的能力。若只保留规则直接命中的人，就会漏掉这类具体写法。
 
 ### 推荐理由能直接使用吗
 
@@ -97,7 +101,7 @@ The quote check is automatic. The rationale and follow-up checks are **AI-assist
 
 本机使用 Qwen2.5-1.5B-Instruct 4-bit，合计 100 次生成。首轮 24 道单项筛选、20 道岗位匹配和 12 条推荐稿。另有 44 道改写复测。规则对照无需模型。每题单独开新对话，中文提问，贪心解码，无工具调用和重试。判断题最多生成 16 个 token，文稿最多 192 个。文稿未看到其他轮次的答案。
 
-使用运营分析、电商运营、招聘运营、数据产品和增长分析五个模拟岗位。判断题按相同要求、不同证据成对设计，参考答案在推理前确定。推荐稿使用应用里 10 份虚构简历和 2 段专门构造的分工材料。加分项不影响必备项是否齐全。本次只查文字能否支持相关经历，不评估人选优劣，也未发生真实淘汰。在线应用仍运行原有证据规则和模板，应用回归与模型评测单独计分。
+使用运营分析、电商运营、招聘运营、数据产品和增长分析五个模拟岗位。判断题按相同要求、不同证据成对设计，参考答案在推理前确定。推荐稿使用应用里 10 份虚构简历和 2 段专门构造的分工材料。加分项不影响必备项是否齐全。本次只查文字能否支持相关经历，不评估人选优劣，也未发生真实淘汰。在线应用使用规则和模板，本报告保留原始版本，应用回归与模型评测单独计分。
 
 ## Reproduce locally · 本机复核
 
