@@ -4,6 +4,10 @@
 
 选定一条岗位要求，并排看三份简历的原句。招聘辅助 Agent 会标出证据缺口，根据原句和复核结果提出不同的面试问题，再为每份简历生成带出处的推荐理由，供招聘人员核对。
 
+**谁维护了 SQL 周报？** 我在本机用 Qwen2.5-1.5B-Instruct 核对 5 个虚构岗位的履历。首轮 44 题全判有直接证据，答对 22 题。把证据不足的条件写在前面并调整措辞，原题复测答对 40 题，同时漏掉两条有据经历。我还单独检查了 12 份模型推荐稿，其中一份把同事的工作写给了本人。
+
+[对照两次漏判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=screen&result=reverse_missed) · [检查推荐稿](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#G12) · [双语报告与复跑](docs/model-evaluation.md#中文)
+
 [![在运营分析实习生的独立维护 SQL 周报要求下，三份简历中的「负责」「独立维护」「协助」被逐一标出，下方显示证据状态和不同的面试追问。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Talent-Match/?lang=zh)
 
 **简历写了“负责周报”，能在推荐理由里写“独立维护 SQL 周报”吗？** 依次点击 C01、C02、C03 的引文，比较三人承担的工作。再在 C03 下点「生成推荐理由」，检查是否保留了“协助”这个限定。

@@ -78,11 +78,16 @@
     expanded = !expanded;
     translate();
   });
-  document.querySelector("main").prepend(tour);
+  const study = document.createElement("a");
+  study.id = "study-link";
+  study.setAttribute("translate", "no");
+  document.querySelector("main").prepend(tour, study);
 
   function translate() {
     const english = window.Lang?.en !== false;
     const content = english ? copy.en : copy.zh;
+    study.href = "./docs/study.html?lang=" + (english ? "en" : "zh");
+    study.textContent = english ? "Review Qwen’s résumé checks and drafts →" : "查看 Qwen 的简历核对与推荐稿实测 →";
     label.textContent = english ? "60-second tour" : "60 秒上手";
     title.textContent = content.title;
     Array.from(steps.children).forEach((item, i) => {

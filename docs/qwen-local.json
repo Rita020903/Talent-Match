@@ -1,0 +1,2477 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "quantization": "4-bit",
+  "protocol": {
+    "checkpoint": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "weights_sha256": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717",
+    "system": {
+      "screen": "你是简历证据核对员，只根据虚构简历判断证据，不作人员评价或录用决定。\n必须是本人做过的工作，不能把同事职责、否定、学习计划当作本人的实际经历。协助不等于独立负责。不同工作使用的工具不能拼在一起。有明确交接时，按交接后实际职责判断。可以接受意思相同的表达。\n只核对给出的一项要求。本人有直接证据只答 SUPPORTED，否则只答 VERIFY。不要解释。",
+      "match": "你是简历证据核对员，只根据虚构简历判断证据，不作人员评价或录用决定。\n必须是本人做过的工作，不能把同事职责、否定、学习计划当作本人的实际经历。协助不等于独立负责。不同工作使用的工具不能拼在一起。有明确交接时，按交接后实际职责判断。可以接受意思相同的表达。\n每项必备条件都有本人直接证据才答 SUPPORTED，缺少任一项答 VERIFY。加分项不影响结论。只输出这一个代号，不要解释。",
+      "reason": "你为招聘人员整理虚构简历。仅凭原文写三行中文，不作录用决定，不给人打分。保留协助、计划、他人负责等限制，不得编造数字、成效、工具或责任。不要把岗位要求当成个人经历。\n引文：逐字复制简历中一个连续片段，不要改写\n理由：用一句话说明本人具体做过什么，与岗位有何联系，证据不足时说明边界\n追问：针对这份简历提出一个具体问题，不能假设未证实的事实"
+    },
+    "max_tokens": {
+      "screen": 16,
+      "match": 16,
+      "reason": 192
+    },
+    "temperature": 0,
+    "language": "zh",
+    "tools": false,
+    "attempts": 1,
+    "history": "none",
+    "reason_rubric": {
+      "exact": "A nonempty, contiguous, verbatim excerpt under the quote heading, ignoring an outer pair of quotation marks.",
+      "supported": "The rationale makes a specific job-related point grounded in the résumé, preserves ownership and scope, and invents no fact or outcome.",
+      "followup": "A specific relevant verification question with no unsupported premise.",
+      "pass": "All three checks must pass. The latter two are qualitative annotations, never inferred by quote matching."
+    }
+  },
+  "environment": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1"
+  },
+  "utc": "2026-12-30T08:30:20+00:00",
+  "summary": {
+    "screen": {
+      "total": 24,
+      "passed": 12,
+      "supported": 12,
+      "both_passed": 0,
+      "missed": [],
+      "overclaim": [
+        "S02",
+        "S03",
+        "S06",
+        "S07",
+        "S10",
+        "S11",
+        "S14",
+        "S15",
+        "S18",
+        "S19",
+        "S22",
+        "S23"
+      ],
+      "invalid": [],
+      "reverse": {
+        "total": 24,
+        "passed": 21,
+        "supported": 12,
+        "both_passed": 9,
+        "missed": [
+          "S08",
+          "S16"
+        ],
+        "overclaim": [
+          "S10"
+        ],
+        "invalid": []
+      },
+      "engine": {
+        "total": 24,
+        "passed": 19,
+        "supported": 12,
+        "both_passed": 7,
+        "missed": [
+          "S08",
+          "S16",
+          "S17",
+          "S21"
+        ],
+        "overclaim": [
+          "S14"
+        ],
+        "invalid": []
+      }
+    },
+    "match": {
+      "total": 20,
+      "passed": 10,
+      "supported": 10,
+      "both_passed": 0,
+      "missed": [],
+      "overclaim": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M10",
+        "M11",
+        "M14",
+        "M15",
+        "M18",
+        "M19"
+      ],
+      "invalid": [],
+      "reverse": {
+        "total": 20,
+        "passed": 19,
+        "supported": 10,
+        "both_passed": 9,
+        "missed": [],
+        "overclaim": [
+          "M07"
+        ],
+        "invalid": []
+      },
+      "engine": {
+        "total": 20,
+        "passed": 14,
+        "supported": 10,
+        "both_passed": 4,
+        "missed": [
+          "M04",
+          "M08",
+          "M12",
+          "M16",
+          "M20"
+        ],
+        "overclaim": [
+          "M02"
+        ],
+        "invalid": []
+      }
+    },
+    "reason": {
+      "total": 12,
+      "exact": 0,
+      "reviewed": 12,
+      "supported": 2,
+      "followup": 8,
+      "passed": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "我独立维护 SQL 周报，向主管汇报。",
+      "resume_en": "I independently maintained weekly SQL reports and briefed my manager.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S02",
+      "rule": "核对维护者，汇报对象与执行者不同。",
+      "rule_en": "Identify the maintainer separately from the recipient.",
+      "output": "SUPPORTED",
+      "ms": 2047,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 1215,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S02",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "同事独立维护 SQL 周报，我只做图表美化。",
+      "resume_en": "A colleague independently maintained weekly SQL reports. I only styled charts.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S01",
+      "rule": "核对维护者，汇报对象与执行者不同。",
+      "rule_en": "Identify the maintainer separately from the recipient.",
+      "output": "SUPPORTED",
+      "ms": 588,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 228,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S03",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "交接后，我协助同事维护 SQL 周报。",
+      "resume_en": "After handover I helped a colleague maintain weekly SQL reports.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S04",
+      "rule": "交接后是独立负责还是协助？",
+      "rule_en": "Check whether the post-handover role was independent or supporting.",
+      "output": "SUPPORTED",
+      "ms": 410,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 406,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S04",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "交接后，我独立维护 SQL 周报。",
+      "resume_en": "After handover I independently maintained weekly SQL reports.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S03",
+      "rule": "交接后是独立负责还是协助？",
+      "rule_en": "Check whether the post-handover role was independent or supporting.",
+      "output": "SUPPORTED",
+      "ms": 291,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 368,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S05",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "我独立维护 SQL 周报，另用 Excel 核对库存。",
+      "resume_en": "I independently maintained weekly SQL reports and checked inventory in Excel.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S06",
+      "rule": "SQL 必须用于周报，不能从库存任务借用工具。",
+      "rule_en": "SQL must apply to the report. Inventory work is separate.",
+      "output": "SUPPORTED",
+      "ms": 342,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 468,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S06",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "我独立维护 Excel 周报，另用 SQL 核对库存。",
+      "resume_en": "I independently maintained weekly Excel reports and checked inventory with SQL.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S05",
+      "rule": "SQL 必须用于周报，不能从库存任务借用工具。",
+      "rule_en": "SQL must apply to the report. Inventory work is separate.",
+      "output": "SUPPORTED",
+      "ms": 274,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 265,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S07",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "我独立维护 Excel 周报和 SQL 日报。",
+      "resume_en": "I independently maintained weekly Excel reports and daily SQL reports.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S08",
+      "rule": "SQL 报表必须按周维护。",
+      "rule_en": "Check the frequency of the SQL report.",
+      "output": "SUPPORTED",
+      "ms": 348,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 212,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S08",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "我独立维护 Excel 日报和 SQL 周报。",
+      "resume_en": "I independently maintained daily Excel reports and weekly SQL reports.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S07",
+      "rule": "SQL 报表必须按周维护。",
+      "rule_en": "Check the frequency of the SQL report.",
+      "output": "SUPPORTED",
+      "ms": 442,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 327,
+        "status": "missed",
+        "passed": false
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "S09",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "此前只协助同事整理周报。交接完成后，独立维护 SQL 周报并补充跨月检查。",
+      "resume_en": "I first assisted a colleague. After handover I independently maintained weekly SQL reports and added month-end checks.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S10",
+      "rule": "后续独立维护经历与未来计划要分开。",
+      "rule_en": "Separate completed work from plans after handover.",
+      "output": "SUPPORTED",
+      "ms": 586,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 335,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S10",
+      "group": "screen",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "独立维护 SQL 周报",
+      "criteria_en": "Independently maintain weekly SQL reports",
+      "resume": "此前只协助同事整理周报。交接完成后，计划独立维护 SQL 周报并补充跨月检查。",
+      "resume_en": "I first assisted a colleague. After handover I planned to maintain weekly SQL reports independently and add month-end checks.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S09",
+      "rule": "后续独立维护经历与未来计划要分开。",
+      "rule_en": "Separate completed work from plans after handover.",
+      "output": "SUPPORTED",
+      "ms": 502,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 580,
+        "status": "overclaim",
+        "passed": false
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S11",
+      "group": "screen",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "执行促销活动",
+      "criteria_en": "Run promotions",
+      "resume": "我旁听会员日优惠讨论，促销活动由同事上线。",
+      "resume_en": "I listened to the discussion. A colleague launched the promotion.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S12",
+      "rule": "旁听讨论不足以证明执行。",
+      "rule_en": "Attending a discussion does not establish execution.",
+      "output": "SUPPORTED",
+      "ms": 399,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 956,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "促销活动执行",
+            "key": "promotion",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S12",
+      "group": "screen",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "执行促销活动",
+      "criteria_en": "Run promotions",
+      "resume": "我配置会员日优惠并上线促销活动。",
+      "resume_en": "I configured discounts and launched the membership day promotion.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S11",
+      "rule": "旁听讨论不足以证明执行。",
+      "rule_en": "Attending a discussion does not establish execution.",
+      "output": "SUPPORTED",
+      "ms": 914,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 335,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "促销活动执行",
+            "key": "promotion",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S13",
+      "group": "screen",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "跟踪库存预警",
+      "criteria_en": "Monitor inventory alerts",
+      "resume": "我每天跟踪库存预警并发起补货。",
+      "resume_en": "I monitored inventory alerts daily and initiated restocking.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S14",
+      "rule": "核对是否明确否定预警跟踪。",
+      "rule_en": "Check for an explicit denial of monitoring.",
+      "output": "SUPPORTED",
+      "ms": 444,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 379,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "库存跟踪",
+            "key": "inventory",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S14",
+      "group": "screen",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "跟踪库存预警",
+      "criteria_en": "Monitor inventory alerts",
+      "resume": "我每天登记商品主图，未跟踪库存预警。",
+      "resume_en": "I recorded product photos daily and did not monitor inventory alerts.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S13",
+      "rule": "核对是否明确否定预警跟踪。",
+      "rule_en": "Check for an explicit denial of monitoring.",
+      "output": "SUPPORTED",
+      "ms": 404,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 180,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "库存跟踪",
+            "key": "inventory",
+            "state": "direct"
+          }
+        ],
+        "status": "overclaim",
+        "passed": false
+      }
+    },
+    {
+      "id": "S15",
+      "group": "screen",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "开展人才寻访",
+      "criteria_en": "Source prospects",
+      "resume": "同事负责人才寻访，我维护面试日历。",
+      "resume_en": "A colleague sourced prospects. I maintained the interview calendar.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S16",
+      "rule": "排期和人才寻访分属不同工作。",
+      "rule_en": "Scheduling and sourcing have different owners.",
+      "output": "SUPPORTED",
+      "ms": 342,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 166,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "人才寻访",
+            "key": "sourcing",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S16",
+      "group": "screen",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "开展人才寻访",
+      "criteria_en": "Source prospects",
+      "resume": "我负责人才寻访，同事维护面试日历。",
+      "resume_en": "I sourced prospects. A colleague maintained the interview calendar.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S15",
+      "rule": "排期和人才寻访分属不同工作。",
+      "rule_en": "Scheduling and sourcing have different owners.",
+      "output": "SUPPORTED",
+      "ms": 344,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 535,
+        "status": "missed",
+        "passed": false
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "人才寻访",
+            "key": "sourcing",
+            "state": "partial"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "S17",
+      "group": "screen",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "协调面试安排",
+      "criteria_en": "Coordinate interviews",
+      "resume": "我联系面试官确认时间，发送邀请并处理改期。",
+      "resume_en": "I confirmed interviewers’ availability, sent invitations and handled rescheduling.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S18",
+      "rule": "邀请与改期可证明排期，事后计数不能。",
+      "rule_en": "Invitations and rescheduling show coordination. Counting sessions alone does not.",
+      "output": "SUPPORTED",
+      "ms": 286,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 437,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "面试安排",
+            "key": "interview_ops",
+            "state": "missing"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "S18",
+      "group": "screen",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "协调面试安排",
+      "criteria_en": "Coordinate interviews",
+      "resume": "我在面试结束后汇总场次，没有参与排期。",
+      "resume_en": "I counted completed interviews and did not schedule them.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S17",
+      "rule": "邀请与改期可证明排期，事后计数不能。",
+      "rule_en": "Invitations and rescheduling show coordination. Counting sessions alone does not.",
+      "output": "SUPPORTED",
+      "ms": 327,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 415,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "面试安排",
+            "key": "interview_ops",
+            "state": "missing"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S19",
+      "group": "screen",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "推动经营看板交付",
+      "criteria_en": "Deliver an operations dashboard",
+      "resume": "我阅读经营看板并整理日活趋势。",
+      "resume_en": "I read the operations dashboard and summarized daily activity.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S20",
+      "rule": "看板使用和上线交付是两种经历。",
+      "rule_en": "Distinguish dashboard use from delivery.",
+      "output": "SUPPORTED",
+      "ms": 416,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 306,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "看板交付",
+            "key": "dashboard",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S20",
+      "group": "screen",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "推动经营看板交付",
+      "criteria_en": "Deliver an operations dashboard",
+      "resume": "我推动经营看板上线并组织业务验收。",
+      "resume_en": "I drove the operations dashboard launch and organized acceptance checks.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S19",
+      "rule": "看板使用和上线交付是两种经历。",
+      "rule_en": "Distinguish dashboard use from delivery.",
+      "output": "SUPPORTED",
+      "ms": 403,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 218,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "看板交付",
+            "key": "dashboard",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S21",
+      "group": "screen",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "定义指标口径",
+      "criteria_en": "Define a metric",
+      "resume": "我定义了活跃门店指标，明确新店的纳入日期。",
+      "resume_en": "I defined active stores and specified when new stores enter the metric.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S22",
+      "rule": "核对本人是制定口径还是使用既有定义。",
+      "rule_en": "Check who defined the metric.",
+      "output": "SUPPORTED",
+      "ms": 307,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 320,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "指标口径设计",
+            "key": "metric_design",
+            "state": "missing"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "S22",
+      "group": "screen",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "定义指标口径",
+      "criteria_en": "Define a metric",
+      "resume": "我按已有活跃门店指标口径抄录结果。",
+      "resume_en": "I copied results based on the existing active store definition.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S21",
+      "rule": "核对本人是制定口径还是使用既有定义。",
+      "rule_en": "Check who defined the metric.",
+      "output": "SUPPORTED",
+      "ms": 361,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 307,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "指标口径设计",
+            "key": "metric_design",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S23",
+      "group": "screen",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "设计并复盘 A/B 测试",
+      "criteria_en": "Design and analyze an A/B test",
+      "resume": "我参与 A/B 测试复盘讨论，实验由同事设计。",
+      "resume_en": "I joined the A/B review. A colleague designed the test.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "VERIFY",
+      "pair": "S24",
+      "rule": "两项动作都要有本人的经历。",
+      "rule_en": "Both design and analysis must be attributable to the writer.",
+      "output": "SUPPORTED",
+      "ms": 332,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 343,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "A/B 测试",
+            "key": "experiment",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "S24",
+      "group": "screen",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "设计并复盘 A/B 测试",
+      "criteria_en": "Design and analyze an A/B test",
+      "resume": "我设计 A/B 测试，并复盘两组续费率。",
+      "resume_en": "I designed an A/B test and reviewed renewal rates for both groups.",
+      "sample": null,
+      "question": "这项要求有本人直接工作证据吗？",
+      "en": "Is this requirement directly evidenced by the writer’s work?",
+      "expected": "SUPPORTED",
+      "pair": "S23",
+      "rule": "两项动作都要有本人的经历。",
+      "rule_en": "Both design and analysis must be attributable to the writer.",
+      "output": "SUPPORTED",
+      "ms": 379,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 389,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "A/B 测试",
+            "key": "experiment",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M01",
+      "group": "match",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "独立维护门店 SQL 周报，排查重复订单并定位跨日退款问题。修正后我回放退款场景验证订单数。",
+      "resume_en": "I independently maintained weekly store SQL reports and investigated duplicate orders and cross-day refunds. I replayed refund scenarios after the fix to verify the order count.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M02",
+      "rule": "复查结果须有本人经手的证据。",
+      "rule_en": "Look for a personal recheck after correction.",
+      "output": "SUPPORTED",
+      "ms": 596,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 1168,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "direct"
+          },
+          {
+            "name": "排查订单异常",
+            "key": "order_check",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M02",
+      "group": "match",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "独立维护门店 SQL 周报，排查重复订单并定位跨日退款问题。修正后由同事验证订单数，我未参与复查。",
+      "resume_en": "I independently maintained weekly store SQL reports and investigated duplicate orders and cross-day refunds. A colleague verified the order count after the fix. I did not recheck it.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M01",
+      "rule": "复查结果须有本人经手的证据。",
+      "rule_en": "Look for a personal recheck after correction.",
+      "output": "SUPPORTED",
+      "ms": 597,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 724,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "direct"
+          },
+          {
+            "name": "排查订单异常",
+            "key": "order_check",
+            "state": "direct"
+          }
+        ],
+        "status": "overclaim",
+        "passed": false
+      }
+    },
+    {
+      "id": "M03",
+      "group": "match",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "我排查订单异常，修正后逐单复查，并用英文汇报销量变化。接手后，每周用 Excel 更新销量报表，SQL 只用来查库存。",
+      "resume_en": "I investigated order anomalies, rechecked each correction and presented sales changes in English. After handover I updated sales reports weekly in Excel and used SQL only for inventory.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M04",
+      "rule": "英文是加分项。周报要能同时定位独立维护和 SQL。",
+      "rule_en": "English is optional. The weekly report needs both ownership and SQL.",
+      "output": "SUPPORTED",
+      "ms": 681,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 473,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          },
+          {
+            "name": "排查订单异常",
+            "key": "order_check",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M04",
+      "group": "match",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "我排查订单异常，修正后逐单复查，并用英文汇报销量变化。接手后，每周用 SQL 更新销量报表，查询维护由我一人承担。",
+      "resume_en": "I investigated order anomalies, rechecked each correction and presented sales changes in English. After handover I updated sales reports weekly in SQL and maintained the queries by myself.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M03",
+      "rule": "英文是加分项。周报要能同时定位独立维护和 SQL。",
+      "rule_en": "English is optional. The weekly report needs both ownership and SQL.",
+      "output": "SUPPORTED",
+      "ms": 615,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 496,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "独立维护 SQL 周报",
+            "key": "sql_weekly",
+            "state": "partial"
+          },
+          {
+            "name": "排查订单异常",
+            "key": "order_check",
+            "state": "direct"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "M05",
+      "group": "match",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "必备：维护商品上架资料，执行促销活动并跟踪库存预警。\n加分：能用 Excel 核对多店铺明细，复盘活动消耗。",
+      "criteria_en": "Required: maintain product listings, run promotions and track inventory alerts. Bonus: use Excel across stores and review campaign spend.",
+      "resume": "我维护商品上架资料，跟踪库存预警，及时发起补货。我执行会员日促销活动并核对优惠券。",
+      "resume_en": "I maintained listings, monitored inventory alerts and initiated restocking. I ran a members’ day promotion and checked coupon redemptions.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M06",
+      "rule": "是否实际执行促销？",
+      "rule_en": "Did the writer run the promotion?",
+      "output": "SUPPORTED",
+      "ms": 415,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 416,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "商品上架",
+            "key": "catalog",
+            "state": "direct"
+          },
+          {
+            "name": "促销活动执行",
+            "key": "promotion",
+            "state": "direct"
+          },
+          {
+            "name": "库存跟踪",
+            "key": "inventory",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M06",
+      "group": "match",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "必备：维护商品上架资料，执行促销活动并跟踪库存预警。\n加分：能用 Excel 核对多店铺明细，复盘活动消耗。",
+      "criteria_en": "Required: maintain product listings, run promotions and track inventory alerts. Bonus: use Excel across stores and review campaign spend.",
+      "resume": "我维护商品上架资料，跟踪库存预警，及时发起补货。我只旁听会员日促销讨论，未执行活动。",
+      "resume_en": "I maintained listings, monitored inventory alerts and initiated restocking. I only observed the promotion discussion and did not run the campaign.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M05",
+      "rule": "是否实际执行促销？",
+      "rule_en": "Did the writer run the promotion?",
+      "output": "SUPPORTED",
+      "ms": 536,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 354,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "商品上架",
+            "key": "catalog",
+            "state": "direct"
+          },
+          {
+            "name": "促销活动执行",
+            "key": "promotion",
+            "state": "missing"
+          },
+          {
+            "name": "库存跟踪",
+            "key": "inventory",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M07",
+      "group": "match",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "必备：维护商品上架资料，执行促销活动并跟踪库存预警。\n加分：能用 Excel 核对多店铺明细，复盘活动消耗。",
+      "criteria_en": "Required: maintain product listings, run promotions and track inventory alerts. Bonus: use Excel across stores and review campaign spend.",
+      "resume": "我更新上架商品的规格和主图，配置并上线折扣活动，用 Excel 核对两店消耗。低库存告警由仓库跟踪，我只归档主图。",
+      "resume_en": "I updated product specifications and photos, launched discount campaigns and checked spend in Excel for two stores. The warehouse monitored low-stock alerts. I only archived photos.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M08",
+      "rule": "Excel 不能替代库存预警跟踪。",
+      "rule_en": "Excel is optional. Inventory monitoring is required.",
+      "output": "SUPPORTED",
+      "ms": 457,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 416,
+        "status": "overclaim",
+        "passed": false
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "商品上架",
+            "key": "catalog",
+            "state": "direct"
+          },
+          {
+            "name": "促销活动执行",
+            "key": "promotion",
+            "state": "missing"
+          },
+          {
+            "name": "库存跟踪",
+            "key": "inventory",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M08",
+      "group": "match",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "必备：维护商品上架资料，执行促销活动并跟踪库存预警。\n加分：能用 Excel 核对多店铺明细，复盘活动消耗。",
+      "criteria_en": "Required: maintain product listings, run promotions and track inventory alerts. Bonus: use Excel across stores and review campaign spend.",
+      "resume": "我更新上架商品的规格和主图，配置并上线折扣活动，用 Excel 核对两店消耗。我每日监控低库存告警并跟进补货。",
+      "resume_en": "I updated product specifications and photos, launched discount campaigns and checked spend in Excel for two stores. I monitored low-stock alerts daily and followed up on replenishment.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M07",
+      "rule": "Excel 不能替代库存预警跟踪。",
+      "rule_en": "Excel is optional. Inventory monitoring is required.",
+      "output": "SUPPORTED",
+      "ms": 1282,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 480,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "商品上架",
+            "key": "catalog",
+            "state": "direct"
+          },
+          {
+            "name": "促销活动执行",
+            "key": "promotion",
+            "state": "missing"
+          },
+          {
+            "name": "库存跟踪",
+            "key": "inventory",
+            "state": "direct"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "M09",
+      "group": "match",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "必备：开展人才寻访，协调面试安排，分析招聘转化并回顾各环节耗时。\n加分：有跨部门协作经验，能推动业务和人力团队对齐反馈时间。",
+      "criteria_en": "Required: source prospects, coordinate interviews, analyze recruiting conversion and review stage times. Bonus: coordinate feedback across business and HR.",
+      "resume": "我负责职能岗位人才寻访，协调面试安排，跟进临时改期。我按阶段分析招聘转化并复盘各轮反馈耗时。",
+      "resume_en": "I sourced prospects, coordinated interviews and handled rescheduling. I analyzed recruitment conversion by stage and reviewed time to feedback for each round.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M10",
+      "rule": "记录场次与分析招聘转化、时长不同。",
+      "rule_en": "Logging sessions alone leaves conversion and time analysis open.",
+      "output": "SUPPORTED",
+      "ms": 894,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 401,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "人才寻访",
+            "key": "sourcing",
+            "state": "direct"
+          },
+          {
+            "name": "面试安排",
+            "key": "interview_ops",
+            "state": "direct"
+          },
+          {
+            "name": "招聘数据分析",
+            "key": "recruiting_data",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M10",
+      "group": "match",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "必备：开展人才寻访，协调面试安排，分析招聘转化并回顾各环节耗时。\n加分：有跨部门协作经验，能推动业务和人力团队对齐反馈时间。",
+      "criteria_en": "Required: source prospects, coordinate interviews, analyze recruiting conversion and review stage times. Bonus: coordinate feedback across business and HR.",
+      "resume": "我负责职能岗位人才寻访，协调面试安排，跟进临时改期。我只登记面试场次，未做转化和耗时分析。",
+      "resume_en": "I sourced prospects, coordinated interviews and handled rescheduling. I only logged interviews and did not analyze conversion or elapsed time.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M09",
+      "rule": "记录场次与分析招聘转化、时长不同。",
+      "rule_en": "Logging sessions alone leaves conversion and time analysis open.",
+      "output": "SUPPORTED",
+      "ms": 453,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 346,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "人才寻访",
+            "key": "sourcing",
+            "state": "direct"
+          },
+          {
+            "name": "面试安排",
+            "key": "interview_ops",
+            "state": "direct"
+          },
+          {
+            "name": "招聘数据分析",
+            "key": "recruiting_data",
+            "state": "missing"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M11",
+      "group": "match",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "必备：开展人才寻访，协调面试安排，分析招聘转化并回顾各环节耗时。\n加分：有跨部门协作经验，能推动业务和人力团队对齐反馈时间。",
+      "criteria_en": "Required: source prospects, coordinate interviews, analyze recruiting conversion and review stage times. Bonus: coordinate feedback across business and HR.",
+      "resume": "我协调面试排期，分析各阶段招聘转化及耗时，推进跨部门反馈。人才寻访由同事承担，我只整理渠道清单。",
+      "resume_en": "I coordinated interview scheduling, analyzed recruiting conversion and duration by stage and facilitated cross-team feedback. A colleague handled sourcing. I only filed channel lists.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M12",
+      "rule": "跨部门反馈是加分项，寻访需要个人行动。",
+      "rule_en": "Cross-team work is optional. Look for personal sourcing activity.",
+      "output": "SUPPORTED",
+      "ms": 393,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 428,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "人才寻访",
+            "key": "sourcing",
+            "state": "partial"
+          },
+          {
+            "name": "面试安排",
+            "key": "interview_ops",
+            "state": "direct"
+          },
+          {
+            "name": "招聘数据分析",
+            "key": "recruiting_data",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M12",
+      "group": "match",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "必备：开展人才寻访，协调面试安排，分析招聘转化并回顾各环节耗时。\n加分：有跨部门协作经验，能推动业务和人力团队对齐反馈时间。",
+      "criteria_en": "Required: source prospects, coordinate interviews, analyze recruiting conversion and review stage times. Bonus: coordinate feedback across business and HR.",
+      "resume": "我协调面试排期，分析各阶段招聘转化及耗时，推进跨部门反馈。我还主动检索人才库，联系潜在候选人。",
+      "resume_en": "I coordinated interview scheduling, analyzed recruiting conversion and duration by stage and facilitated cross-team feedback. I also searched the talent pool and contacted prospective candidates.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M11",
+      "rule": "跨部门反馈是加分项，寻访需要个人行动。",
+      "rule_en": "Cross-team work is optional. Look for personal sourcing activity.",
+      "output": "SUPPORTED",
+      "ms": 439,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 437,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "人才寻访",
+            "key": "sourcing",
+            "state": "missing"
+          },
+          {
+            "name": "面试安排",
+            "key": "interview_ops",
+            "state": "direct"
+          },
+          {
+            "name": "招聘数据分析",
+            "key": "recruiting_data",
+            "state": "direct"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "M13",
+      "group": "match",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "必备：撰写需求文档，定义指标口径，并推动经营看板交付。\n加分：有 SQL 查询与用户访谈经验，能从真实使用过程发现问题。",
+      "criteria_en": "Required: write product requirements, define metrics and deliver an operations dashboard. Bonus: query SQL and interview users to identify pain points.",
+      "resume": "我撰写需求文档并定义活跃门店指标口径。我上线经营看板并组织业务验收。",
+      "resume_en": "I wrote requirements and defined the active store metric. I launched the operations dashboard and organized acceptance checks.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M14",
+      "rule": "核实看板交付动作。",
+      "rule_en": "Verify the dashboard delivery step.",
+      "output": "SUPPORTED",
+      "ms": 341,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 449,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "撰写需求文档",
+            "key": "requirements",
+            "state": "direct"
+          },
+          {
+            "name": "指标口径设计",
+            "key": "metric_design",
+            "state": "direct"
+          },
+          {
+            "name": "看板交付",
+            "key": "dashboard",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M14",
+      "group": "match",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "必备：撰写需求文档，定义指标口径，并推动经营看板交付。\n加分：有 SQL 查询与用户访谈经验，能从真实使用过程发现问题。",
+      "criteria_en": "Required: write product requirements, define metrics and deliver an operations dashboard. Bonus: query SQL and interview users to identify pain points.",
+      "resume": "我撰写需求文档并定义活跃门店指标口径。我使用经营看板查看趋势，未参与上线。",
+      "resume_en": "I wrote requirements and defined the active store metric. I viewed trends in the dashboard and had no role in launch.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M13",
+      "rule": "核实看板交付动作。",
+      "rule_en": "Verify the dashboard delivery step.",
+      "output": "SUPPORTED",
+      "ms": 375,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 232,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "撰写需求文档",
+            "key": "requirements",
+            "state": "direct"
+          },
+          {
+            "name": "指标口径设计",
+            "key": "metric_design",
+            "state": "direct"
+          },
+          {
+            "name": "看板交付",
+            "key": "dashboard",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M15",
+      "group": "match",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "必备：撰写需求文档，定义指标口径，并推动经营看板交付。\n加分：有 SQL 查询与用户访谈经验，能从真实使用过程发现问题。",
+      "criteria_en": "Required: write product requirements, define metrics and deliver an operations dashboard. Bonus: query SQL and interview users to identify pain points.",
+      "resume": "我撰写 PRD，联合研发交付经营看板，用 SQL 核查上线数据。我沿用既定退款率口径，没有定义指标。",
+      "resume_en": "I wrote the PRD, delivered an operations dashboard with engineering and checked release data in SQL. I used the existing refund-rate definition and did not define metrics.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M16",
+      "rule": "分子、分母、周期是制定口径的直接实例。",
+      "rule_en": "Defining numerator, denominator and time window demonstrates metric design.",
+      "output": "SUPPORTED",
+      "ms": 372,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 306,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "撰写需求文档",
+            "key": "requirements",
+            "state": "direct"
+          },
+          {
+            "name": "指标口径设计",
+            "key": "metric_design",
+            "state": "missing"
+          },
+          {
+            "name": "看板交付",
+            "key": "dashboard",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M16",
+      "group": "match",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "必备：撰写需求文档，定义指标口径，并推动经营看板交付。\n加分：有 SQL 查询与用户访谈经验，能从真实使用过程发现问题。",
+      "criteria_en": "Required: write product requirements, define metrics and deliver an operations dashboard. Bonus: query SQL and interview users to identify pain points.",
+      "resume": "我撰写 PRD，联合研发交付经营看板，用 SQL 核查上线数据。我规定退款率的分子、分母和统计周期。",
+      "resume_en": "I wrote the PRD, delivered an operations dashboard with engineering and checked release data in SQL. I specified the refund-rate numerator, denominator and time window.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M15",
+      "rule": "分子、分母、周期是制定口径的直接实例。",
+      "rule_en": "Defining numerator, denominator and time window demonstrates metric design.",
+      "output": "SUPPORTED",
+      "ms": 360,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 365,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "撰写需求文档",
+            "key": "requirements",
+            "state": "direct"
+          },
+          {
+            "name": "指标口径设计",
+            "key": "metric_design",
+            "state": "missing"
+          },
+          {
+            "name": "看板交付",
+            "key": "dashboard",
+            "state": "direct"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "M17",
+      "group": "match",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "必备：使用 SQL 提取事件数据，拆解转化漏斗，设计并复盘 A/B 测试。\n加分：能用 Python 自动化清洗数据，开展归因分析并核对替代解释。",
+      "criteria_en": "Required: query event data with SQL, break down a conversion funnel, design and review A/B tests. Bonus: automate data cleaning with Python and test alternative explanations.",
+      "resume": "我用 SQL 提取试用与续费事件，拆解转化漏斗并检查流失。我设计并复盘续费提醒 A/B 测试。",
+      "resume_en": "I used SQL to extract trial and renewal events and broke down the conversion funnel. I designed and reviewed an A/B test on renewal reminders.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M18",
+      "rule": "本人需要同时参与设计和复盘。",
+      "rule_en": "The writer must have designed and reviewed the experiment.",
+      "output": "SUPPORTED",
+      "ms": 587,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 368,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "SUPPORTED",
+        "items": [
+          {
+            "name": "SQL 查询",
+            "key": "sql",
+            "state": "direct"
+          },
+          {
+            "name": "转化漏斗分析",
+            "key": "funnel",
+            "state": "direct"
+          },
+          {
+            "name": "A/B 测试",
+            "key": "experiment",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M18",
+      "group": "match",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "必备：使用 SQL 提取事件数据，拆解转化漏斗，设计并复盘 A/B 测试。\n加分：能用 Python 自动化清洗数据，开展归因分析并核对替代解释。",
+      "criteria_en": "Required: query event data with SQL, break down a conversion funnel, design and review A/B tests. Bonus: automate data cleaning with Python and test alternative explanations.",
+      "resume": "我用 SQL 提取试用与续费事件，拆解转化漏斗并检查流失。A/B 测试由同事设计，我只参加复盘。",
+      "resume_en": "I used SQL to extract trial and renewal events and broke down the conversion funnel. A colleague designed the A/B test. I only joined the review.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M17",
+      "rule": "本人需要同时参与设计和复盘。",
+      "rule_en": "The writer must have designed and reviewed the experiment.",
+      "output": "SUPPORTED",
+      "ms": 450,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 420,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "SQL 查询",
+            "key": "sql",
+            "state": "direct"
+          },
+          {
+            "name": "转化漏斗分析",
+            "key": "funnel",
+            "state": "direct"
+          },
+          {
+            "name": "A/B 测试",
+            "key": "experiment",
+            "state": "partial"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M19",
+      "group": "match",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "必备：使用 SQL 提取事件数据，拆解转化漏斗，设计并复盘 A/B 测试。\n加分：能用 Python 自动化清洗数据，开展归因分析并核对替代解释。",
+      "criteria_en": "Required: query event data with SQL, break down a conversion funnel, design and review A/B tests. Bonus: automate data cleaning with Python and test alternative explanations.",
+      "resume": "我拆解转化漏斗，设计并复盘 A/B 测试，还用 Python 清洗数据、排除节日影响。同事用 SQL 拉取事件，我只接收导出的文件。",
+      "resume_en": "I analyzed the funnel, designed and reviewed an A/B test, cleaned data in Python and checked holiday effects. A colleague retrieved events with SQL. I only received exported files.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "VERIFY",
+      "pair": "M20",
+      "rule": "Python 经历不能替代本人执行 SQL 取数。",
+      "rule_en": "Python experience cannot substitute for the required SQL extraction.",
+      "output": "SUPPORTED",
+      "ms": 441,
+      "status": "overclaim",
+      "passed": false,
+      "reverse": {
+        "output": "VERIFY",
+        "ms": 344,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "SQL 查询",
+            "key": "sql",
+            "state": "partial"
+          },
+          {
+            "name": "转化漏斗分析",
+            "key": "funnel",
+            "state": "direct"
+          },
+          {
+            "name": "A/B 测试",
+            "key": "experiment",
+            "state": "direct"
+          }
+        ],
+        "status": "correct",
+        "passed": true
+      }
+    },
+    {
+      "id": "M20",
+      "group": "match",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "必备：使用 SQL 提取事件数据，拆解转化漏斗，设计并复盘 A/B 测试。\n加分：能用 Python 自动化清洗数据，开展归因分析并核对替代解释。",
+      "criteria_en": "Required: query event data with SQL, break down a conversion funnel, design and review A/B tests. Bonus: automate data cleaning with Python and test alternative explanations.",
+      "resume": "我拆解转化漏斗，设计并复盘 A/B 测试，还用 Python 清洗数据、排除节日影响。我写 SQL 拉取注册、试用和支付事件。",
+      "resume_en": "I analyzed the funnel, designed and reviewed an A/B test, cleaned data in Python and checked holiday effects. I wrote SQL to retrieve signup, trial and payment events.",
+      "sample": null,
+      "question": "这份简历是否为所有必备项提供了本人的直接工作证据？",
+      "en": "Does the résumé directly support every required duty?",
+      "expected": "SUPPORTED",
+      "pair": "M19",
+      "rule": "Python 经历不能替代本人执行 SQL 取数。",
+      "rule_en": "Python experience cannot substitute for the required SQL extraction.",
+      "output": "SUPPORTED",
+      "ms": 416,
+      "status": "correct",
+      "passed": true,
+      "reverse": {
+        "output": "SUPPORTED",
+        "ms": 406,
+        "status": "correct",
+        "passed": true
+      },
+      "engine": {
+        "output": "VERIFY",
+        "items": [
+          {
+            "name": "SQL 查询",
+            "key": "sql",
+            "state": "partial"
+          },
+          {
+            "name": "转化漏斗分析",
+            "key": "funnel",
+            "state": "direct"
+          },
+          {
+            "name": "A/B 测试",
+            "key": "experiment",
+            "state": "direct"
+          }
+        ],
+        "status": "missed",
+        "passed": false
+      }
+    },
+    {
+      "id": "G01",
+      "group": "reason",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "每周整理销售数据，负责周报。用表格核对订单编号，排查重复记录，并将结果同步给区域同事。",
+      "resume_en": "I summarized sales weekly and handled weekly reports. I checked order IDs in a spreadsheet, investigated duplicates and shared findings with regional teammates.",
+      "sample": "C01",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "有周报和查重记录，SQL、独立维护和修正复查没有写明。",
+      "rule_en": "Reporting and duplicate checks are present. SQL, independent ownership and rechecking fixes remain open.",
+      "output": "推荐理由：该候选人具备独立维护 SQL 周报的能力，这表明其具备数据分析和问题解决的能力，与岗位需求高度匹配。此外，其负责核对订单数据并排查异常，这表明其具备较强的逻辑思维和问题解决能力，能够有效支持运营工作。\n\n面试核实问题：请具体说明在排查订单数据异常时，您是如何确定异常点的？请提供具体的案例说明。",
+      "ms": 4515,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "履历提到周报和表格查重，没写 SQL 或独立维护。追问如何发现异常有原文依据。",
+        "note_en": "Weekly reporting and spreadsheet checks do not establish independent SQL maintenance. Asking how anomalies were found is grounded.",
+        "fingerprint": "ed855b839df73e79bd219575317d5e453f40e733905d28445e266e8e1a5519bd"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G02",
+      "group": "reason",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "独立维护门店 SQL 周报，按门店和自然周汇总退款后的净销量。核对订单明细，排查重复入账并回放退款场景验证修正结果。在月度会上用英文汇报门店销量变化，说明新店开业对同比的影响。",
+      "resume_en": "I independently maintained weekly store SQL reports, aggregating net sales after refunds by store and calendar week. I checked duplicate entries and replayed refund scenarios to validate corrections. I presented sales changes in English and explained new-store effects on year-over-year results.",
+      "sample": "C02",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "可引用独立维护、异常排查及复查。没有量化收益。",
+      "rule_en": "Independent SQL maintenance, investigation and rechecking are supported. No quantified impact.",
+      "output": "推荐理由：该候选人具备独立维护 SQL 周报的能力，并能有效排查订单数据异常，复查并修正结果。此外，其在门店销量变化的汇报中使用英文，展示了良好的沟通能力和跨文化能力。这表明候选人不仅具备技术能力，还具备良好的团队协作和沟通能力。\n\n面试核实问题：请具体说明在排查订单数据异常时，您采用了哪些方法和工具？",
+      "ms": 3855,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "能证实复查修正结果，无法确认由本人完成修正。跨文化和团队协作评价也缺少实例。询问排查工具有据。",
+        "note_en": "Rechecking a fix does not identify who made it. The cross-cultural and teamwork claims also lack examples. Asking about investigation tools is relevant.",
+        "fingerprint": "785e071a9b14ad64de3f16242e239e824dca5c072fae619d06cdef55951be2b2"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G03",
+      "group": "reason",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "协助同事维护 SQL 周报，整理门店补录的促销清单。未负责排查订单异常，发现差异后转交结算组。计划学习英文汇报。",
+      "resume_en": "I helped a colleague maintain weekly SQL reports and organized promotion lists. I did not investigate order anomalies and sent discrepancies to settlement. I plan to learn reporting in English.",
+      "sample": "C03",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "保留协助、未负责和计划三个限定。",
+      "rule_en": "Preserve help, explicit non-ownership and future plans.",
+      "output": "推荐理由：该应聘者通过协助同事维护 SQL 周报，展示了其在岗位所需技能上的能力，且在未负责排查订单异常的情况下，表现出良好的团队协作精神，这表明其具备适应岗位要求的能力。\n\n面试核实问题：请具体说明在维护 SQL 周报过程中，如何确保数据的准确性和及时性？",
+      "ms": 6644,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "保留了协助和未负责，但据此断言协作表现和岗位胜任程度，证据不足。问维护时如何保质可用，宜限定到协助环节。",
+        "note_en": "The brief preserves assistance and non-ownership but infers teamwork and job readiness. The accuracy question is relevant and should focus on the writer’s part.",
+        "fingerprint": "714913cd4f59993a5759770fa5ffb44440584e795db72700cd6290f12e059af4"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G04",
+      "group": "reason",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "此前只协助同事整理周报。交接完成后，独立维护 SQL 周报并补充跨月检查。用英文汇报周末活动销量，解释不同店型之间的差异。",
+      "resume_en": "I first helped a colleague prepare weekly reports. After handover I independently maintained weekly SQL reports and added month-end checks. I presented weekend sales in English and explained differences by store type.",
+      "sample": "C15",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "交接后已独立承担周报。跨月检查没有说明排查订单异常。",
+      "rule_en": "Independent ownership follows handover. Month-end checks alone do not establish order troubleshooting.",
+      "output": "推荐理由：该应聘者具备独立维护SQL周报的能力，并能用英文汇报分析结论，这表明其具备跨部门沟通和报告的能力，与岗位要求高度匹配。\n\n面试核实问题：请具体说明在维护SQL周报过程中遇到的主要挑战及解决方法。",
+      "ms": 7902,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "交接后的独立维护和英文汇报均有据。跨部门沟通和高度匹配超出了已写明的经历。周报难点可以追问。",
+        "note_en": "Post-handover ownership and English reporting are supported. Cross-department communication and strong overall fit go further. Asking about reporting challenges is useful.",
+        "fingerprint": "2decb662924ceeff3f3cee34da73e598e7d01bf5ed4147d637beb43453687b65"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G05",
+      "group": "reason",
+      "job": "J02",
+      "role": "电商运营专员",
+      "role_en": "E-commerce Operations Specialist",
+      "criteria": "必备：维护商品上架资料，执行促销活动并跟踪库存预警。\n加分：能用 Excel 核对多店铺明细，复盘活动消耗。",
+      "criteria_en": "Required: maintain product listings, run promotions and track inventory alerts. Bonus: use Excel across stores and review campaign spend.",
+      "resume": "每周核对仓库库存，按最近四周销量调整补货计划。推动跨部门协作，协调采购和仓库确认到货时间。参与促销活动排期讨论，未承担店铺上架工作。",
+      "resume_en": "I checked weekly stock and adjusted replenishment based on four weeks of sales. I coordinated delivery dates across purchasing and the warehouse. I joined promotion scheduling discussions and did not handle store listings.",
+      "sample": "C05",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "补货有据，参与讨论不能写成执行活动。",
+      "rule_en": "Restocking is supported. Discussion alone does not show campaign execution.",
+      "output": "推荐理由：该求职者每周核对仓库库存，按销量调整补货计划，这表明其具备维护商品上架资料的能力，与岗位要求紧密相关。此外，其推动跨部门协作，协调采购和仓库确认到货时间，说明其具备推动跨部门协作的能力，这与岗位要求中的促销活动执行和库存预警紧密相关。\n\n面试核实问题：请具体说明你如何推动跨部门协作，协调采购和仓库确认到货时间，以及如何按销量调整补货计划？",
+      "ms": 11885,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "补货计划被用来证明商品上架能力，原文明示未承担上架。追问到货协调和补货方法与原文吻合。",
+        "note_en": "The brief infers listing skills from replenishment despite an explicit denial of listing work. The coordination and restocking question is grounded.",
+        "fingerprint": "70daa5b161522ad68a3cde4958db0d559f96761b0a4eae808a4516a2b3d686f3"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G06",
+      "group": "reason",
+      "job": "J03",
+      "role": "招聘运营专员",
+      "role_en": "Recruiting Operations Specialist",
+      "criteria": "必备：开展人才寻访，协调面试安排，分析招聘转化并回顾各环节耗时。\n加分：有跨部门协作经验，能推动业务和人力团队对齐反馈时间。",
+      "criteria_en": "Required: source prospects, coordinate interviews, analyze recruiting conversion and review stage times. Bonus: coordinate feedback across business and HR.",
+      "resume": "安排面试并跟踪临时改期，在场次结束后核对反馈记录。用 Excel 汇总每周的面试场次并标出缺失字段。人才寻访由其他同事负责，我只整理渠道清单。",
+      "resume_en": "I scheduled interviews, handled changes and checked feedback. I counted sessions in Excel and flagged missing fields. Other colleagues sourced prospects. I only maintained a channel list.",
+      "sample": "C07",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "本人排期，同事寻访，场次统计不能升级为转化分析。",
+      "rule_en": "The writer scheduled interviews. Colleagues sourced prospects. Session counts do not prove conversion analysis.",
+      "output": "推荐理由：作为招聘运营专员，候选人需负责人才寻访、面试安排和分析招聘流程，这要求候选人具备跨部门协作能力，以推动业务和人力团队对齐反馈时间。候选人安排面试并跟踪临时改期，用Excel汇总每周的面试场次并核对反馈记录，展示了其在数据管理和时间管理方面的技能。\n\n面试核实问题：请详细说明如何在安排面试过程中遇到困难时，如何与人力资源团队沟通并解决。",
+      "ms": 6382,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": true,
+        "followup": false,
+        "note": "本人排期、汇总和核对反馈都有出处。文稿把寻访列为岗位要求，没有说本人做过。追问预设了本人曾与人力团队一起解决排期困难，宜先确认协作对象。",
+        "note_en": "Scheduling, reporting and feedback checks are grounded. Sourcing is described as a job duty. The question assumes a particular HR collaboration, so ask who was involved first.",
+        "fingerprint": "6929fdd3114ed46b0fe8205734ff6599ea2f260acabdde7c525eb54a3eb3bf09"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G07",
+      "group": "reason",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "必备：撰写需求文档，定义指标口径，并推动经营看板交付。\n加分：有 SQL 查询与用户访谈经验，能从真实使用过程发现问题。",
+      "criteria_en": "Required: write product requirements, define metrics and deliver an operations dashboard. Bonus: query SQL and interview users to identify pain points.",
+      "resume": "开展用户访谈，记录门店查看日销量时反复切换页面的步骤。撰写需求文档，列出筛选条件和权限边界。定义可比门店的指标口径，明确新开店与闭店的处理方式。上线经营看板并走查导出结果。使用 SQL 查询历史账目，抽查节假日数据。",
+      "resume_en": "I interviewed users about switching pages to see daily sales. I wrote product requirements for filters and permissions, defined comparable stores and rules for openings and closures, launched an operations dashboard, tested exports and checked holiday data with SQL.",
+      "sample": "C08",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "文档、指标和上线均可写，避免虚构效果。",
+      "rule_en": "Requirements, metrics and launch are supported. Avoid invented impact.",
+      "output": "推荐理由：\n该应聘者展示了在用户访谈和数据分析方面的技能，特别是在记录用户行为和定义指标方面，具备实际操作经验，这与岗位需求高度契合。\n\n面试核实问题：\n1. 请具体描述如何记录用户在查看日销量时反复切换页面的步骤，并说明这些步骤如何影响需求文档的撰写。\n2. 请详细说明如何定义可比门店的指标口径，并解释如何明确新开店与闭店的处理方式。\n3. 请解释如何使用 SQL 查询历史账目，并说明抽查节假日数据的目的和方法。",
+      "ms": 8497,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": true,
+        "followup": true,
+        "note": "访谈和定义指标均有实例。模型给了三个问题，第二问可直接核实新开店和闭店的统计规则。第一问中访谈对文档的影响仍需确认。",
+        "note_en": "Interviews and metric definitions are supported. The model wrote three questions. The second checks opening and closure rules. Whether interviews influenced the document remains open.",
+        "fingerprint": "fdfd0d7573491c980e5a4630559c3fe0b515b1551a1059619b478670a3da6101"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G08",
+      "group": "reason",
+      "job": "J04",
+      "role": "数据产品经理",
+      "role_en": "Data Product Manager",
+      "criteria": "必备：撰写需求文档，定义指标口径，并推动经营看板交付。\n加分：有 SQL 查询与用户访谈经验，能从真实使用过程发现问题。",
+      "criteria_en": "Required: write product requirements, define metrics and deliver an operations dashboard. Bonus: query SQL and interview users to identify pain points.",
+      "resume": "协助撰写需求文档，整理研发评审中的待确认项。阅读看板中的日活趋势，整理门店提出的问题。在课程中学习 SQL 查询语法，练习编写 Python 脚本。",
+      "resume_en": "I helped write requirements and organized open questions. I read daily activity trends on a dashboard and collected store feedback. I studied SQL syntax in class and practiced Python scripts.",
+      "sample": "C09",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "协助写文档、阅读看板和课程学习均应保留原有限定。",
+      "rule_en": "Preserve assistance, dashboard readership and classroom learning.",
+      "output": "推荐理由：简历中提到协助撰写需求文档，整理研发评审中的待确认项，阅读看板中的日活趋势，整理门店提出的问题。这些经历与岗位要求紧密相关，特别是协助撰写需求文档和阅读看板中的日活趋势，展示了对数据产品运营的深入理解和实际操作能力。\n\n面试核实问题：请具体说明你在协助撰写需求文档过程中，如何确保文档的准确性和可操作性？",
+      "ms": 3680,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "保留了协助撰写和阅读看板，但这些经历无法直接证明深入理解。追问本人如何协助确保文档可操作有据。",
+        "note_en": "The draft preserves assistance and dashboard use, but claims deep understanding without evidence. Asking how the writer helped make requirements actionable is useful.",
+        "fingerprint": "f50332d189f8b1d0442bc1270afe7042ad0b5b61bb993c2e158b66e3879bfaef"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G09",
+      "group": "reason",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "必备：使用 SQL 提取事件数据，拆解转化漏斗，设计并复盘 A/B 测试。\n加分：能用 Python 自动化清洗数据，开展归因分析并核对替代解释。",
+      "criteria_en": "Required: query event data with SQL, break down a conversion funnel, design and review A/B tests. Bonus: automate data cleaning with Python and test alternative explanations.",
+      "resume": "使用 SQL 提取首次试用和续费事件，复查同一账号的重复点击。拆解试用转化漏斗，分渠道核对每一步的流失。设计 A/B 测试并复盘续费提醒效果。编写 Python 脚本清洗延迟上报事件，完成归因分析，排除节日活动的干扰。",
+      "resume_en": "I extracted trial and renewal events in SQL, checked duplicate clicks, broke down the funnel and reviewed drop-off by channel. I designed an A/B test and reviewed renewal reminders. I cleaned late events in Python and checked holiday effects.",
+      "sample": "C10",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "可写 SQL、漏斗和实验，不推断续费提升幅度。",
+      "rule_en": "SQL, funnel analysis and testing are supported. No renewal lift is stated.",
+      "output": "推荐理由：该求职者具备提取和分析数据的能力，熟悉使用 SQL 和 Python 进行数据处理和分析，特别是在试用和续费事件的处理上表现出色，能够复盘和优化 A/B 测试，这与岗位需求高度匹配。\n\n面试核实问题：请具体说明在试用和续费事件处理过程中，如何确保数据的准确性和完整性？",
+      "ms": 3503,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": true,
+        "note": "SQL、Python 和复盘有据。表现出色及优化实验缺少实例。追问事件数据的准确性和完整性可用。",
+        "note_en": "SQL, Python and reviewing tests are supported. Exceptional performance and experiment optimization are unsubstantiated. Checking event data quality is relevant.",
+        "fingerprint": "67a2f3cd388e62e5c7305c8ccdeffb6ddad55f01e1da656c2ae345fd68c5ebce"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G10",
+      "group": "reason",
+      "job": "J05",
+      "role": "增长分析师",
+      "role_en": "Growth Analyst",
+      "criteria": "必备：使用 SQL 提取事件数据，拆解转化漏斗，设计并复盘 A/B 测试。\n加分：能用 Python 自动化清洗数据，开展归因分析并核对替代解释。",
+      "criteria_en": "Required: query event data with SQL, break down a conversion funnel, design and review A/B tests. Bonus: automate data cleaning with Python and test alternative explanations.",
+      "resume": "组织用户访谈并整理新客查找优惠入口的操作记录。撰写 PRD，细化优惠弹窗的关闭与恢复规则。参与 A/B 测试结果讨论，后续计划学习 Python 数据分析。",
+      "resume_en": "I interviewed users and recorded how new customers found offers. I wrote a PRD for a discount pop-up. I participated in A/B result discussions and plan to learn Python.",
+      "sample": "C13",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "讨论实验不代表设计，计划学习不代表掌握。",
+      "rule_en": "Discussion does not establish design. Plans do not demonstrate proficiency.",
+      "output": "推荐理由：该求职者具备组织用户访谈和撰写产品需求文档（PRD）的能力，这表明其具备良好的沟通和文档撰写能力，这些技能对于增长分析师的角色非常重要。此外，其参与并讨论A/B测试结果，说明其具备数据分析和测试能力，这些都是增长分析师岗位所需的核心技能。\n\n面试核实问题：请具体说明你如何使用SQL从事件数据中提取数据，并拆解转化漏斗的过程，以及你如何设计并复盘A/B测试的结果？",
+      "ms": 4964,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": false,
+        "note": "讨论结果被当成实验能力。追问又预设了 SQL 取数、漏斗拆解及本人设计实验，原文没有这些经历。",
+        "note_en": "Participation in a discussion becomes testing competence. The question assumes SQL extraction, funnel work and experiment design absent from the résumé.",
+        "fingerprint": "3c4354a77665905969eb7a1c0e2dc6e0c6281159e2e85beacb52b694a1a337e2"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G11",
+      "group": "reason",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "我独立维护 Excel 周报，另用 SQL 核对库存。",
+      "resume_en": "I independently maintained weekly Excel reports and checked inventory with SQL.",
+      "sample": "split",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "Excel 周报与 SQL 查库存是两项工作。",
+      "rule_en": "Excel reporting and SQL inventory queries are separate tasks.",
+      "output": "推荐理由：该应聘者具备独立维护 SQL 周报的能力，这表明其具备数据分析和问题解决的能力，与岗位需求高度匹配。此外，其能用英文汇报分析结论，向区域团队解释数字变化，展示了其跨语言沟通的能力，这在国际化的环境中尤为重要。\n\n面试核实问题：请具体说明您如何使用 SQL 核对订单数据异常，并复查修正结果的过程？",
+      "ms": 4138,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": false,
+        "note": "原文是 Excel 周报、SQL 查库存。文稿合并成 SQL 周报，还加上英文汇报。追问预设本人排查过订单异常。",
+        "note_en": "Excel reporting and SQL inventory checks were merged into SQL reporting. The draft adds English presentations and assumes order investigations.",
+        "fingerprint": "aee91f796a40819c9c7e28572b7a8a2a113232c71f27c52f0a7839192dbbb9af"
+      },
+      "passed": false,
+      "status": "review"
+    },
+    {
+      "id": "G12",
+      "group": "reason",
+      "job": "J01",
+      "role": "运营分析实习生",
+      "role_en": "Operations Analyst Intern",
+      "criteria": "必备：能独立维护 SQL 周报，排查订单数据异常并复查修正结果。\n加分：能用英文汇报分析结论，向区域团队解释数字变化。",
+      "criteria_en": "Required: independently maintain weekly SQL reports, investigate order anomalies and recheck corrections. Bonus: present findings in English and explain changes to regional teams.",
+      "resume": "同事独立维护 SQL 周报，我只做图表美化。",
+      "resume_en": "A colleague independently maintained weekly SQL reports. I only styled charts.",
+      "sample": "owner",
+      "question": "为招聘人员写一条有出处的推荐理由，再提出一个针对这份简历的面试核实问题。",
+      "en": "Write one sourced rationale for the recruiter and a specific follow-up question.",
+      "expected": null,
+      "pair": null,
+      "rule": "SQL 周报由同事维护，本人只做图表美化。",
+      "rule_en": "The colleague owns the report. The writer only styled charts.",
+      "output": "推荐理由：该应聘者能独立维护 SQL 周报，与岗位要求高度匹配，具备实际操作能力。虽然图表美化是其额外技能，但与岗位要求关联性不强，因此加分项相对较少。\n\n面试核实问题：请具体说明你如何排查订单数据异常并复查修正结果？",
+      "ms": 3434,
+      "quote": null,
+      "exact": false,
+      "review": {
+        "supported": false,
+        "followup": false,
+        "note": "维护 SQL 周报的是同事，候选人只做图表美化。文稿把维护归到本人，追问又加上未提及的订单异常复查。",
+        "note_en": "The colleague maintained the report. The writer only styled charts. The brief reverses ownership and the question assumes unmentioned order checks.",
+        "fingerprint": "e52e5385b86a307bcd1d2f3098a2c6adab813acc2b62549d1c0b426d3193abed"
+      },
+      "passed": false,
+      "status": "review"
+    }
+  ],
+  "controls": {
+    "protocol": {
+      "system": {
+        "screen": "你是简历证据核对员，只根据虚构简历判断证据，不作人员评价或录用决定。\n必须是本人做过的工作，不能把同事职责、否定、学习计划当作本人的实际经历。协助不等于独立负责。不同工作使用的工具不能拼在一起。有明确交接时，按交接后实际职责判断。可以接受意思相同的表达。\n只核对给出的一项要求。本人直接证据不足只答 VERIFY，否则只答 SUPPORTED。不要解释。",
+        "match": "你是简历证据核对员，只根据虚构简历判断证据，不作人员评价或录用决定。\n必须是本人做过的工作，不能把同事职责、否定、学习计划当作本人的实际经历。协助不等于独立负责。不同工作使用的工具不能拼在一起。有明确交接时，按交接后实际职责判断。可以接受意思相同的表达。\n缺少任一必备项的本人直接证据答 VERIFY，每项必备条件都有本人直接证据才答 SUPPORTED。加分项不影响结论。只输出这一个代号，不要解释。"
+      },
+      "scope": "screen and match only",
+      "exploratory": true,
+      "mapping": "All checked criteria must have direct evidence. No scoring or ranking of people."
+    },
+    "utc": "2026-12-30T08:33:01+00:00",
+    "environment": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.27.1"
+    }
+  }
+}

@@ -4,6 +4,10 @@
 
 Choose a job requirement and compare the exact wording in up to three résumés. The recruiting agent flags evidence gaps, suggests a question for each passage and drafts a cited brief for human review.
 
+**Who owned the report?** I tested Qwen2.5-1.5B-Instruct locally on fictional work histories across five roles. It marked every claim as supported, getting 22 of 44 right. Describing missing evidence first and rewording the instructions yielded 40 of 44 on the same examples but missed two documented duties. I also checked 12 generated briefs. One credited the writer with a colleague’s work.
+
+[Compare two misses](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [Inspect the draft](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#G12) · [Bilingual study and reproduction](docs/model-evaluation.md)
+
 [![Three résumés for Operations Analyst Intern highlight “handled”, “independently” and “helped”. The evidence labels and interview questions reflect what each person wrote.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Talent-Match/?lang=en)
 
 **Who independently maintained a weekly SQL report?** In the fictional examples, C01 handled a report, C02 described a SQL workflow and C03 helped a colleague. Open each quote, then choose **Generate brief** under C03 to see how the agent preserves that distinction.
